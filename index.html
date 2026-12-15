@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en" class="intro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The archaeology of silence</title>
+<meta name="claude:search" content="A quiet, poetic website about friendships that faded in WhatsApp chats. Blurred black-and-white photographs drift on a white page among blue dots; hovering brings them into focus and clicking opens each one's story, where the photo runs out like sand into blue dust that keeps drifting. The cursor also leaves a soft blue aura on the background that slowly fades. Below, the people behind the chats, the last messages of each thread and a silent ending. Minimal paper-white design with ultramarine dots and typewriter text, like an archive or an excavation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap" rel="stylesheet">
+<style>
+/* VOICE hushed and poetic: lots of white, few words, nothing loud
+   IDEA a scattered archive of blurred photographs on paper, slowly sinking into silence
+   PICTURE the first screen itself: fragments 01-21 drifting around the title among ultramarine dots
+   COLOUR paper white with a faint grain, pencil grey placeholders, one ultramarine blue; fixed palette, it is one visual world
+   TYPE Kaisei Decol (chosen by Quim) for everything read, Courier Prime for small typed notes
+   LAYOUT desktop: the prototype's scattered composition; phone: two loose columns around the title */
+@font-face{font-family:'Kaisei Decol';src:url(assets/fonts/KaiseiDecol-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Kaisei Decol';src:url(assets/fonts/KaiseiDecol-Medium.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Kaisei Decol';src:url(assets/fonts/KaiseiDecol-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{color-scheme:light;--bg:#fbfaf7;--ink:#1a1a1c;--soft:#7c7b78;--blue:#2340e0;--ph:#dcdcda;--ph2:#cfcfcc;--line:#e4e2dc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.57 "Kaisei Decol",Georgia,serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .48 0 0 0 0 .45 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+#stain{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
+.stain2{display:none}
+dialog .pd{position:relative;z-index:1}
+button{font:inherit;color:inherit}
+:focus-visible{outline:1px solid var(--blue);outline-offset:4px}
+[tabindex="-1"]:focus{outline:none}
+.tw{font-family:"Courier Prime","Courier New",monospace;font-size:14px;letter-spacing:.01em}
+.gut{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2{font-weight:400;letter-spacing:-.02em;line-height:1;margin:0}
+h2{font-size:clamp(28px,3vw,38px)}
+
+.top{position:absolute;top:0;right:0;z-index:5;display:flex;gap:44px;padding:28px max(3.5vw,16px);font-size:17px;font-weight:400}
+.top a{text-decoration:none;padding:6px 0}
+.top a:hover{color:var(--blue)}
+
+/* scattered archive */
+.field{position:relative}
+.zoneA{height:min(max(100svh,640px),72vw)}
+.zoneB{height:clamp(720px,76vw,1100px)}
+.title{position:absolute;z-index:5;margin:0;font-size:clamp(32px,2.7vw,44px);white-space:nowrap;left:50%;top:44%;transform:translate(-50%,-50%);text-align:center}
+/* INTRO: an empty page, the title and one blue dot; pressing it calls everything in */
+html.intro{overflow:hidden}
+html{scrollbar-gutter:stable}
+#stain{transition:opacity .8s ease}
+html.intro #stain{opacity:0}
+#idust{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+html.intro #idust{opacity:1}
+html.intro #zA .frag,html.intro #zA .dot,html.intro #zA .hint,html.intro .top,html.entering #zA .frag,html.entering #zA .dot{opacity:0!important;pointer-events:none}
+#zA .title{cursor:pointer}
+.top,#zA .hint{transition:opacity 1.6s ease 1.2s}
+.seed{position:absolute;left:50%;top:calc(44% + 64px);width:34px;height:34px;translate:-50% -50%;border:0;padding:0;border-radius:50%;background:var(--blue);cursor:pointer;z-index:7;transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .9s ease;animation:breathe 3.2s ease-in-out infinite}
+.seed:hover{transform:scale(1.18)}
+.seed:focus-visible{outline:1px solid var(--blue);outline-offset:6px}
+@keyframes breathe{50%{scale:1.08}}
+html:not(.intro) .seed{transform:scale(0);opacity:0;pointer-events:none}
+.frag{position:absolute;padding:0;border:0;background:none;cursor:pointer;text-align:left;z-index:1}
+.frag:hover,.frag:focus-visible{z-index:3}
+.drift{display:block;width:100%;height:100%;animation:drift var(--d,20s) ease-in-out var(--dl,0s) infinite alternate;will-change:transform}
+.im{display:block;width:100%;height:100%;border-radius:4px;background:linear-gradient(160deg,var(--ph),var(--ph2));overflow:hidden;filter:blur(6px);opacity:.9;transition:filter .9s ease,transform .9s ease,opacity .9s}
+.im img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
+.frag:hover .im,.frag:focus-visible .im{filter:none;opacity:1;transform:scale(1.08)}
+.frag .n{position:absolute;left:0;top:calc(100% + 4px);color:var(--ink)}
+@keyframes drift{0%{transform:translate(0,0) rotate(0)}35%{transform:translate(var(--x,8px),calc(var(--y,-10px) * .4)) rotate(calc(var(--r,.6deg) * .5))}70%{transform:translate(calc(var(--x,8px) * .3),var(--y,-10px)) rotate(var(--r,.6deg))}100%{transform:translate(calc(var(--x,8px) * -.4),calc(var(--y,-10px) * .6)) rotate(calc(var(--r,.6deg) * -.3))}}
+.dot{position:absolute;border-radius:50%;background:var(--blue);pointer-events:none;z-index:6;animation:float var(--d,24s) ease-in-out var(--dl,0s) infinite alternate;will-change:transform}
+@keyframes float{0%{transform:translate(0,0)}33%{transform:translate(var(--x1,6px),var(--y1,-8px))}66%{transform:translate(var(--x2,-5px),var(--y2,5px))}100%{transform:translate(var(--x3,4px),var(--y3,9px))}}
+.hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);color:var(--soft);z-index:3}
+
+/* burial */
+
+/* typed interludes */
+.verse{display:flex;flex-wrap:wrap;justify-content:center;gap:4px clamp(7px,.9vw,13px);max-width:1240px;margin:clamp(20px,4vh,48px) auto 0;font-size:clamp(16px,1.25vw,19px);color:var(--blue);line-height:1.33;text-align:center}
+.pause{height:clamp(160px,30vh,320px)}
+
+/* people */
+.people-h{text-align:center}
+/* a message to nobody: it turns to dust */
+#unsent{text-align:center;margin:clamp(120px,22vh,240px) 0 clamp(140px,26vh,280px)}
+#unsent h2{font-weight:400;margin:0 0 14px}
+.un-hint{color:var(--soft);font-size:12px;letter-spacing:.02em;margin:0 auto clamp(28px,5vh,52px);max-width:34em}
+.un{display:flex;flex-direction:column;align-items:center;gap:26px}
+#unT{width:min(680px,88vw);border:0;border-bottom:1px solid rgba(35,64,224,.3);background:transparent;color:var(--ink);font:clamp(19px,1.6vw,23px)/1.5 "Kaisei Decol",Georgia,serif;text-align:center;resize:none;outline:none;caret-color:var(--blue);padding:6px 0 10px;overflow:hidden;transition:border-color .4s}
+#unT:focus{border-bottom-color:var(--blue)}
+.un-go{width:16px;height:16px;border:0;padding:0;border-radius:50%;background:var(--blue);cursor:pointer;opacity:.25;transition:opacity .4s,transform .5s cubic-bezier(.16,1,.3,1)}
+.un.has .un-go{opacity:1;animation:breathe 3.2s ease-in-out infinite}
+.un-go:hover{transform:scale(1.25)}
+#mdust{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;pointer-events:none}
+#people{position:relative;z-index:2;margin-top:clamp(140px,28vh,300px)}
+/* each person slides in from outside the screen when it is reached */
+.plist{margin-top:clamp(60px,9vh,110px)}
+/* one full screen per person; sides alternate; inside each panel the photos move at half the scroll speed */
+.pn{position:relative;height:100svh;display:grid;grid-template-columns:1fr 1fr;background:var(--bg);overflow:hidden;cursor:pointer;border:0;padding:0;width:100%;text-align:left;color:inherit;font:inherit}
+.pn:nth-child(even) .pn-b{order:-1}
+.pn-w{position:relative;overflow:hidden}
+.pn-s{position:absolute;left:50%;top:50%;width:clamp(110px,12.5vw,200px);aspect-ratio:4/5;margin:calc(clamp(110px,12.5vw,200px) * -.625) 0 0 calc(clamp(110px,12.5vw,200px) * -.5);overflow:hidden;border-radius:4px;background:linear-gradient(160deg,var(--ph),var(--ph2));filter:blur(6px) grayscale(1);opacity:.9;transition:filter .9s ease,transform .9s ease,opacity .9s}
+/* like the photos on the first screen: blurred and grey until the cursor reaches it */
+.pn-s:hover{filter:none;opacity:1;transform:scale(1.08)}
+.pn-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0}
+.pn-s img.on{opacity:1}
+.pn-n,.pn-k{position:absolute;bottom:clamp(14px,2.4vh,26px);margin:0;font-size:clamp(24px,2.5vw,40px);font-weight:500;line-height:1;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap}
+.pn-n{right:max(1.6vw,14px)}.pn-k{left:max(1.6vw,14px)}
+.pn:nth-child(even) .pn-n{right:auto;left:max(1.6vw,14px)}.pn:nth-child(even) .pn-k{left:auto;right:max(1.6vw,14px)}
+.pn-b{position:relative;overflow:hidden;background:var(--ph)}
+.pn-bx{position:absolute;inset:0;will-change:transform}
+.pn-bi{position:absolute;left:50%;top:50%;translate:-50% -50%;aspect-ratio:var(--ar);width:max(100%,calc(100svh * var(--ar)))}
+.pn-bi img{width:100%;height:100%;display:block;object-fit:cover;filter:grayscale(1)}
+.pn-bi .circ{position:absolute;aspect-ratio:1;border-radius:50%;background:var(--blue)}
+.pn-pk{position:absolute;top:clamp(14px,2.4vh,26px);left:max(1.6vw,14px);color:var(--soft)}
+.pn:nth-child(even) .pn-pk{left:auto;right:max(1.6vw,14px)}
+/* the little "open" ring that follows the cursor over a person */
+.opn{position:fixed;left:0;top:0;z-index:40;pointer-events:none;display:flex;align-items:center;opacity:0;transition:opacity .35s;color:#fff;mix-blend-mode:difference;font-size:10px;font-weight:400;letter-spacing:.06em;text-transform:uppercase}
+.opn span{translate:14px 12px}
+.opn.on{opacity:1}
+.open{background:none;border:0;padding:8px 0;color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+
+/* traces */
+.traces{display:grid;gap:16px;overflow:hidden;margin-top:clamp(60px,8vh,100px)}
+.row{display:flex;width:max-content;gap:16px;animation:slide 90s linear infinite}
+.row.r{animation-direction:reverse;animation-duration:110s}
+.row.s{animation-duration:140s}
+@keyframes slide{to{transform:translateX(-50%)}}
+.bub{white-space:nowrap;padding:16px 26px;border-radius:26px;background:var(--ph);color:#4b4a47;transition:background .6s cubic-bezier(.25,.6,.3,1),color .6s cubic-bezier(.25,.6,.3,1),opacity .6s ease}
+/* under the cursor a message turns blue, like one you sent yourself */
+.traces .row .bub:hover{background:var(--blue);color:#fff;opacity:1}
+.row:nth-child(2) .bub{opacity:.6}
+.row:nth-child(3) .bub{opacity:.32}
+.typing{display:flex;justify-content:center;margin-top:60px}
+.typing span{display:inline-flex;gap:6px;padding:15px 20px;border-radius:24px;background:var(--ph);animation:type 8s ease-in-out infinite}
+.typing i{width:6px;height:6px;border-radius:50%;background:#8f8e8a}
+@keyframes type{0%,10%{opacity:0}18%,50%{opacity:1}58%,100%{opacity:0}}
+
+/* ending */
+.end{text-align:center;padding-top:clamp(120px,22vh,240px);padding-bottom:clamp(160px,30vh,300px)}
+.end p{max-width:28em;margin:28px auto 0;color:#55544f}
+.end{display:grid;place-items:center}
+.end>*{grid-area:1/1}
+.end-t{pointer-events:none}
+.end-t .w{display:inline-block;opacity:0;filter:blur(7px);transform:translateY(.35em);transition:opacity 1.5s ease,filter 1.8s ease,transform 1.8s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i) * 55ms)}
+.end.closed .end-t{pointer-events:auto}
+.end.closed .end-t .w{opacity:1;filter:none;transform:none}
+.end.closed .one{transform:scale(0)!important;opacity:0;pointer-events:none}
+.end .one{display:block;width:34px;height:34px;border:0;padding:0;border-radius:50%;background:var(--blue);margin:0;cursor:pointer;position:relative;z-index:2;animation:breathe 3.2s ease-in-out infinite;transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.end .one:hover{transform:scale(1.18)}
+.end .one:focus-visible{outline:1px solid var(--blue);outline-offset:6px}
+/* THE TWO BUTTONS (start and end): not just another blue dot. A small core inside a thin ring, a ripple that keeps
+   leaving it, and a word underneath, so they read as something to press */
+.seed,.end .one{width:46px;height:46px;background:none!important;box-shadow:inset 0 0 0 1px var(--blue);animation:none}
+.seed::before,.end .one::before{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--blue);animation:breathe 3.2s ease-in-out infinite;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.seed::after,.end .one::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px var(--blue);animation:ripple 2.8s cubic-bezier(.2,.6,.3,1) infinite;pointer-events:none}
+@keyframes ripple{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.9);opacity:0}}
+.seed:hover,.end .one:hover{transform:none}
+.seed:hover::before,.end .one:hover::before{transform:scale(1.5)}
+.bl{position:absolute;left:50%;top:calc(100% + 13px);translate:-50% 0;white-space:nowrap;color:var(--blue);font-size:11px;letter-spacing:.16em;text-transform:uppercase;pointer-events:none;transition:opacity .6s ease}
+.end .one.gath .bl,.end .one.gath::after{opacity:0;animation:none}
+@media (prefers-reduced-motion:reduce){.seed::after,.end .one::after{animation:none;opacity:0}}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:22px;padding-bottom:28px;color:var(--soft);border-top:1px solid var(--line)}
+
+/* ABOUT */
+#dAb{overscroll-behavior:contain}
+#dAb .x{z-index:7}
+#abdust{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0}
+#dAb .ab{z-index:1}
+.ab{position:relative;max-width:1180px;margin:0 auto;padding:clamp(90px,16vh,170px) max(5vw,16px) clamp(120px,22vh,220px)}
+.ab .dot{position:absolute}
+.ab-h{font-size:clamp(44px,7vw,104px);line-height:.95;letter-spacing:-.03em;margin:0 0 clamp(70px,12vh,130px);max-width:9.5em}
+.ab-h em{font-style:normal;color:var(--blue)}
+.ab-s{display:grid;grid-template-columns:minmax(120px,1fr) 3fr;gap:24px 5vw;margin:0 0 clamp(70px,12vh,120px)}
+.ab-s>.tw{color:var(--soft);font-size:12px;text-transform:uppercase;letter-spacing:.08em;padding-top:8px}
+.ab-s p{margin:0 0 1.1em;font-size:clamp(18px,1.55vw,21px);line-height:1.55;max-width:34em}
+.ab-q{color:var(--blue);font-size:clamp(26px,2.9vw,40px)!important;line-height:1.18!important;letter-spacing:-.015em;max-width:22em!important}
+.ab-n{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:34px 3vw;margin:18px 0 26px;max-width:46em}
+.ab-n div{border-top:1px solid var(--line);padding-top:12px}
+.ab-n b{display:block;font-weight:400;font-size:clamp(26px,2.6vw,34px);letter-spacing:-.02em;color:var(--blue);line-height:1.1}
+.ab-n span{color:var(--soft)}
+.ab-f{list-style:none;padding:0;margin:0;max-width:36em;counter-reset:f}
+.ab-f li{counter-increment:f;display:grid;grid-template-columns:2.6em 1fr;padding:16px 0;border-top:1px solid var(--line);font-size:clamp(17px,1.4vw,19px);line-height:1.55}
+.ab-f li::before{content:"0" counter(f);font:12px/2.1 "Courier Prime",monospace;color:var(--blue)}
+.ab-end{text-align:center;margin-top:clamp(90px,16vh,160px)}
+.ab-end p{font-size:clamp(24px,2.6vw,34px);line-height:1.25;letter-spacing:-.015em;margin:0 0 .5em}
+.ab-end p+p{color:var(--blue)}
+.ab-end .one{width:12px;height:12px;border-radius:50%;background:var(--blue);margin:clamp(60px,10vh,100px) auto 0}
+@media (max-width:720px){.ab-s{grid-template-columns:1fr;gap:10px}}
+/* frames that open */
+dialog{border:0;padding:0;margin:0;width:100vw;max-width:100vw;height:100svh;max-height:100svh;background:var(--bg);color:var(--ink);overflow:auto}
+dialog::backdrop{background:var(--bg)}
+#dRec[open]{animation:none}
+#dRec.opening,#dRec.opening::backdrop{background:transparent}
+#dRec.opening .fr>*:not(.dz),#dRec.opening .x{opacity:0}
+#dRec .fr>*,#dRec .x{transition:opacity .7s ease .1s}
+#dRec.opening .dz{visibility:hidden}
+.flyf{position:fixed;z-index:5;overflow:hidden;border-radius:4px;pointer-events:none}
+.flyf img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
+dialog[open]{animation:fade .7s ease}
+@keyframes fade{from{opacity:0}}
+.x{position:fixed;top:18px;right:max(3vw,12px);width:52px;height:52px;border:0;background:none;font:400 40px/1 "Kaisei Decol",serif;cursor:pointer;z-index:3}
+.x:hover{color:var(--blue)}
+.rec{max-width:min(600px,calc((100svh - 330px) * 4 / 3));min-width:min(100%,320px);margin:0 auto;padding:clamp(56px,8vh,96px) 16px 30vh;box-sizing:content-box}
+.rec .fr{margin-bottom:clamp(120px,24vh,260px)}
+.rec .ph.dz canvas.dov{border-radius:0;pointer-events:none;z-index:1;inset:auto}
+.rec .ph{aspect-ratio:4/3;border-radius:4px;background:linear-gradient(160deg,var(--ph),var(--ph2));overflow:hidden}
+.rec .ph img{width:100%;height:100%;object-fit:cover}
+.rec .ph.dz{position:relative;background:none;overflow:hidden;touch-action:pan-y;cursor:default}
+#rdust{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0}
+#dRec .rec{position:relative;z-index:1}
+/* the two small notes at the sides of the photos: what to do with them */
+#dRec .rh{position:fixed;top:50%;translate:0 -50%;z-index:2;margin:0;max-width:12em;color:var(--ink);font:400 14px/1.45 "Kaisei Decol",Georgia,serif;pointer-events:none;transition:opacity .7s ease .4s}
+#dRec .rh-l{left:max(4vw,20px)}
+#dRec .rh-r{right:max(4vw,20px);text-align:right}
+#dRec.opening .rh{opacity:0;transition:none}
+@media (max-width:1000px){#dRec .rh{top:auto;bottom:16px;translate:none;max-width:none}#dRec .rh-l{left:20px;right:20px;text-align:center}#dRec .rh-r{display:none}}
+.rec .ph.dz canvas{transition:none}
+.rec .ph.dz{overflow:visible;will-change:transform}
+.rec .ph.dz canvas{border-radius:4px}
+.rec .ph.dz canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:4px}
+#dustfx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2}
+.rec .hint2{color:var(--soft);margin-top:6px;display:flex;justify-content:space-between;gap:12px;position:relative;z-index:3;will-change:transform}
+/* the line that comes back with the colour, while you hold on to the memory */
+.rec .mem{position:relative;z-index:3;margin:18px 0 0;color:var(--ink);font-size:clamp(18px,1.6vw,21px);line-height:1.4;max-width:30em;opacity:0;filter:blur(6px);will-change:transform,opacity,filter}
+.rec h3,.pd h3{color:var(--blue);font-weight:400;letter-spacing:-.01em;line-height:1.09;margin:26px 0 14px;font-size:clamp(22px,2.2vw,26px)}
+.rec p{margin:0;font-size:17px;line-height:1.62}
+.pd{padding:clamp(48px,7vh,80px) 0 60px}
+.pd h3{font-size:clamp(28px,3vw,36px);margin-top:6px}
+.pd p{max-width:44em;margin:0}
+/* PERSON VIEW, like the reference: white page, words fixed on the left, a column of photos that scrolls on the right */
+#dPer[open]{animation:none;overscroll-behavior:contain}
+#dPer .pv,#dPer .pv *{cursor:pointer!important}
+html.plock,html.plock body{overflow:hidden}
+#dPer .pd{padding:0}
+#dPer .x{display:none}
+.pv{display:grid;grid-template-columns:56% 38% 6%;min-height:100svh}
+.pv-l{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;padding:clamp(48px,8vh,100px) 0 clamp(80px,13vh,130px);box-sizing:border-box}
+.pv-crumb{position:absolute;top:clamp(14px,2.4vh,26px);left:max(1.6vw,14px);color:var(--soft)}
+.pv-crumb b{font-weight:400;color:var(--ink)}
+.pv-t{position:relative;margin:clamp(14px,3vh,34px) 0 0 max(1.6vw,14px);width:min(72%,34em);display:grid;grid-template-columns:3.2em 1fr;gap:10px 0;font-size:15px;line-height:1.55;cursor:auto}
+.pv-t .tw{color:var(--soft);font-size:11px;padding-top:4px}
+.pv-t p{margin:0}
+.pv-t .nt{color:var(--soft)}
+.pv-n{position:absolute;left:max(1.6vw,14px);bottom:clamp(14px,2.4vh,26px);margin:0;font-size:clamp(24px,2.5vw,40px);font-weight:500;line-height:1;text-transform:uppercase;letter-spacing:.01em}
+.pv-c{position:sticky;top:0;height:100svh;overflow:hidden;touch-action:none}
+.pv-tr{display:flex;flex-direction:column;gap:clamp(10px,1.4vh,16px);padding-top:clamp(40px,8vh,90px);will-change:transform}
+.pv-c figure{margin:0;position:relative;background:var(--ph);overflow:hidden}
+.pv-c img{display:block;width:100%;height:auto;filter:grayscale(1);transition:filter .9s ease}
+.pv-c figure:hover img{filter:none}
+.pv-c .circ{position:absolute;aspect-ratio:1;border-radius:50%;background:var(--blue)}
+.pv-r{position:sticky;top:0;height:100svh}
+/* data: one thin line per month, theirs rising above the axis, Quim's hanging below, like a voice slowly going quiet */
+.pv-d{position:relative;flex:1 1 auto;min-height:220px;display:flex;flex-direction:column;margin:0 max(3vw,24px) 0 max(1.6vw,14px);max-width:720px;cursor:auto;opacity:0;transition:opacity 1s ease}
+.pv-d.on{opacity:1}
+.pv-d .gb{position:relative;flex:1 1 auto;min-height:170px;touch-action:pan-y}
+.pv-d canvas{position:absolute;inset:0;width:100%;height:100%}
+.pv-d .yl2{position:absolute;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--soft);white-space:nowrap;pointer-events:none}
+.pv-d .yl2 b{font-weight:400;color:var(--ink);transition:color .3s}
+.pv-d .yl2 span{opacity:0;transition:opacity .3s;position:absolute;top:100%;margin-top:3px}
+.pv-d .yl2.on b{color:var(--blue)}.pv-d .yl2.on span{opacity:1}
+.pv-d svg{display:block;width:100%;height:auto;overflow:visible}
+.pv-d .dt{transform-box:fill-box;transform-origin:50% 50%;scale:0;transition:scale 1.2s cubic-bezier(.34,1.56,.64,1),opacity .4s}
+.pv-d.on .dt{scale:1}
+.pv-d .fl{animation:dfloat var(--d,7s) ease-in-out var(--dl,0s) infinite alternate}
+@keyframes dfloat{0%{transform:translate(0,0)}50%{transform:translate(var(--x,2px),var(--y,-3px))}100%{transform:translate(calc(var(--x,2px) * -.6),calc(var(--y,-3px) * .5))}}
+.pv-d.hov .dt{opacity:.22}.pv-d.hov .dt.act{opacity:1}
+.pv-d .lgd{display:flex;flex-wrap:wrap;gap:6px 18px;margin:26px 0 0;color:var(--soft);font-size:11px;line-height:1.4}
+.pv-d .lgd i{display:inline-block;border-radius:50%;vertical-align:middle;margin-right:6px}
+.pv-d .yl{font:10px "Courier Prime",monospace;fill:var(--soft)}
+.pv-d .tip{position:absolute;top:0;translate:-50% -100%;background:var(--bg);border:1px solid var(--line);padding:7px 10px;font-size:11px;line-height:1.5;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
+.pv-d .tip.on{opacity:1}
+.pv-d .tip b{font-weight:400;color:var(--ink)}
+.pv-d .tip .s{display:block;color:var(--soft)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tl{position:absolute;left:58%;top:clamp(48px,8vh,100px);bottom:clamp(64px,10vh,110px);width:0}
+.pv.mir .tl{left:42%}
+.tl .ln{position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--blue);opacity:.28}
+.tl .tk{position:absolute;left:-4px;width:9px;height:1px;background:var(--blue);opacity:.5;transition:opacity .4s,scale .4s}
+.tl .tk.on{opacity:1;scale:1.6 1}
+.tl .yt{position:absolute;left:-2px;width:5px;height:1px;background:var(--soft)}
+.tl .yr{position:absolute;right:9px;translate:0 -50%;font-size:9px;color:var(--soft);line-height:1}
+.pv.mir .tl .yr{right:auto;left:9px}
+.tl .ball{position:absolute;left:0;top:0;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--blue);will-change:transform}
+.tl .dl{position:absolute;left:9px;top:0;translate:0 -50%;font-size:8.5px;line-height:1.15;color:var(--blue);white-space:nowrap;will-change:transform}
+.pv.mir .tl .dl{left:auto;right:9px;text-align:right}
+.pv-pc{position:absolute;right:max(1.6vw,14px);bottom:clamp(14px,2.4vh,26px);color:var(--soft)}
+.pv-in{opacity:0;transition:opacity .8s ease .55s}
+.pv.ready .pv-in{opacity:1}
+.pv.flying .pv-tr figure:first-child{visibility:hidden}
+.pv.leaving .pv-l>*,.pv.leaving .pv-r,.pv.leaving .pv-c{opacity:0!important;transition:opacity .5s ease}
+.pv.leaving .pv-n{opacity:1!important}
+.pv.mir{grid-template-columns:6% 38% 56%}
+.pv.mir .pv-l{order:3}.pv.mir .pv-c{order:2}.pv.mir .pv-r{order:1}
+.pv.mir .pv-pc{right:auto;left:max(1.6vw,14px)}
+.pv.mir .pv-n{left:auto;right:max(1.6vw,14px)}
+.pv-loop{display:block;height:0;margin-top:calc(clamp(10px,1.4vh,16px) * -1)}
+.fly{position:fixed;z-index:30;overflow:hidden;pointer-events:none;background:var(--ph)}
+.fly>span{position:absolute;display:block}
+.fly img{width:100%;height:100%;display:block;object-fit:cover;filter:grayscale(1)}
+.fly .circ{position:absolute;aspect-ratio:1;border-radius:50%;background:var(--blue)}
+.cls{position:fixed;left:0;top:0;z-index:31;pointer-events:none;display:flex;align-items:center;opacity:0;transition:opacity .35s;color:#fff;mix-blend-mode:difference;font-size:10px;font-weight:400;letter-spacing:.06em;text-transform:uppercase}
+.cls span{translate:14px 12px}
+.cls.on{opacity:1}
+@media(max-width:700px){
+ .pv,.pv.mir{grid-template-columns:1fr}
+ .pv.mir>*{order:0}
+ .pv-l{position:relative;height:auto;min-height:62svh;cursor:auto;padding:0}
+ .pv-t{position:relative;top:auto;translate:none;width:auto;margin:70px max(1.6vw,14px) 40px;left:0}
+ .pv-d{margin:0 max(1.6vw,14px) 30px;min-height:260px}
+ .pv-t{margin-bottom:90px}
+ .pv-c{padding:0 max(4vw,14px)}
+ .pv-r{display:none}
+ #dPer .x{display:block}
+}
+.reel{overflow:hidden;margin-top:clamp(40px,7vh,90px);padding:40px 0}
+.reel .row{align-items:center;animation:none;gap:26px;will-change:transform}
+.reel{touch-action:pan-y}
+.reel .ph{flex:none;position:relative;background:var(--ph);border-radius:3px;overflow:hidden;transition:transform .9s cubic-bezier(.2,.7,.2,1),box-shadow .9s}
+.reel .ph img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1);transition:filter .9s ease}
+.reel .ph:hover{transform:scale(1.14);z-index:2;box-shadow:0 18px 40px rgba(0,0,0,.16)}
+.reel .ph:hover img{filter:grayscale(0)}
+
+@media(max-width:700px){
+ .top{gap:28px}
+ .hint{display:none}
+ .title{white-space:normal;text-align:center;font-size:34px}
+ .pn{grid-template-columns:1fr;grid-template-rows:58% 42%;cursor:pointer}
+ .pn-b,.pn:nth-child(even) .pn-b{order:-1}
+ .pn-bi{width:max(100%,calc(58svh * var(--ar)))}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .drift,.dot,.row,.typing span,dialog[open]{animation:none}
+ .traces,.reel{overflow-x:auto}
+ .typing span{opacity:1}
+}
+</style>
+<script>
+/* the page always opens at the empty start: forget any remembered scroll or #anchor */
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+addEventListener('load',()=>scrollTo(0,0));addEventListener('pageshow',()=>scrollTo(0,0));
+/* while the start is showing, nothing may move the page away from the top (the viewer can restore an old scroll position late) */
+const toTop=()=>{if(document.documentElement.classList.contains('intro')&&(scrollY||document.documentElement.scrollTop))scrollTo({top:0,behavior:'instant'})};
+addEventListener('scroll',toTop,{passive:true});setTimeout(toTop,300);setTimeout(toTop,1200);
+</script>
+</head>
+<body>
+
+<canvas id="stain" aria-hidden="true"></canvas><canvas id="idust" aria-hidden="true"></canvas><canvas id="mdust" aria-hidden="true"></canvas>
+<nav class="top" aria-label="Site"><a href="#about" id="aboutL">about</a></nav>
+
+<main>
+ <div class="field zoneA" id="zA"></div>
+ <div class="field zoneB" id="zB"></div>
+
+ <section id="people">
+  <h2 class="people-h gut">The people who stayed in the quiet</h2>
+  <div class="plist" id="plist"></div>
+ </section>
+
+ <div class="pause"></div>
+
+ <section id="unsent" class="gut">
+  <h2>Something you never said</h2>
+  <p class="un-hint tw">Write to someone you drifted away from, then press Enter and let it go. Nothing is sent or saved.</p>
+  <form class="un" id="unF" autocomplete="off">
+   <textarea id="unT" rows="2" maxlength="240" spellcheck="false" aria-label="A message to someone who went quiet. It is not sent or kept anywhere."></textarea>
+   <button class="un-go" type="submit" aria-label="Let it go"></button>
+  </form>
+ </section>
+
+ <section id="traces">
+  <h2 class="gut" style="text-align:center">Last traces of a thread</h2>
+  <div class="traces tw" id="tr" lang="en" aria-label="Last messages sliding past"></div>
+  <div class="typing" aria-hidden="true"><span><i></i><i></i><i></i></span></div>
+ </section>
+
+ <section class="end gut">
+  <div class="end-t" id="endT" aria-hidden="true"><h2>What stays quiet</h2>
+  <p>Not every distance needs an explanation. Once the noise settles and the threads stop moving, what remains is a quiet space: an archive of ties that simply grew still.</p></div>
+  <button class="one" id="endDot" aria-label="Gather the dust"><span class="bl tw" aria-hidden="true">gather the dust</span></button>
+ </section>
+</main>
+
+<footer class="gut tw" id="contact">
+ <span>The archaeology of silence · Quim, 2026</span>
+ <span>Built from three exported WhatsApp chats</span>
+</footer>
+
+<dialog id="dAb" aria-label="About"><canvas id="abdust" aria-hidden="true"></canvas><button class="x" data-close aria-label="Close">×</button><article class="ab" tabindex="-1" autofocus><i class="dot" style="left:84%;top:3%;width:.9vw;height:.9vw;opacity:0.85;--d:25s;--dl:-3s"></i><i class="dot" style="left:12%;top:17%;width:.55vw;height:.55vw;opacity:0.75;--d:25s;--dl:-3s"></i><i class="dot" style="left:92%;top:31%;width:1.3vw;height:1.3vw;opacity:0.8;--d:24s;--dl:-3s"></i><i class="dot" style="left:6%;top:46%;width:.7vw;height:.7vw;opacity:0.7;--d:28s;--dl:-4s"></i><i class="dot" style="left:78%;top:58%;width:.6vw;height:.6vw;opacity:0.8;--d:28s;--dl:-2s"></i><i class="dot" style="left:15%;top:74%;width:1.1vw;height:1.1vw;opacity:0.75;--d:28s;--dl:-4s"></i><i class="dot" style="left:88%;top:86%;width:.8vw;height:.8vw;opacity:0.8;--d:29s;--dl:-2s"></i>
+<h2 class="ab-h">Some friendships don’t end. <em>They go quiet.</em></h2>
+<section class="ab-s"><span class="tw">The project</span><div>
+<p>The archaeology of silence is a walk through three WhatsApp chats with friends I never fell out with. There was no argument, no last goodbye. The messages simply came less often, then rarely, until what was left was a blurred memory and a thread nobody opens.</p>
+<p>I read those chats the way an archaeologist reads a site: not looking for what was said, but for the shape of what remains. The empty months, the gaps, the last bursts. The web turns that void into an archive you can walk through slowly.</p></div></section>
+<section class="ab-s"><span class="tw">The question</span><div>
+<p class="ab-q">How can the emotional distance and the loss of a bond be translated, visually and poetically, from the data history of a WhatsApp conversation?</p></div></section>
+<section class="ab-s"><span class="tw">How it was made</span><div>
+<p>I exported three chats and counted the messages per month and per person. Only the volume, never the content: what was written stays between us.</p>
+<div class="ab-n"><div><b>36,490</b><span>messages</span></div><div><b>170</b><span>months</span></div><div><b>3</b><span>friendships</span></div><div><b>−88%</b><span>average fall</span></div></div>
+<p>At the busiest moment we wrote almost fourteen messages a day. In 2026, barely more than one. The busiest month had 1,032 messages; the quietest, three.</p></div></section>
+<section class="ab-s"><span class="tw">What the silence showed</span><div><ol class="ab-f">
+<li>The fall is slow and constant. Nothing breaks; it wears away.</li>
+<li>The most intense moment comes just before the decline.</li>
+<li>Silence is not empty: it breaks into gaps and sudden returns, eighteen messages in three months and then a hundred and ninety in June.</li>
+<li>The distance is shared, almost symmetric. Nobody abandons anybody.</li>
+<li>The data is a trace, not an explanation. It shows that something faded, never why.</li></ol></div></section>
+<section class="ab-s"><span class="tw">Why I made it</span><div>
+<p>Because we tend to believe that when a friendship fades, someone failed. I don’t think that’s true. Nobody decides to stop talking: the silence settles in.</p>
+<p>I wanted a place against quick forgetting and the culture of the last message, a place where what faded quietly is not lost. A right to remember friendships, with honesty, tenderness and care. Going quiet doesn’t mean you stopped caring.</p></div></section>
+<section class="ab-s"><span class="tw">Its limits</span><div>
+<p>It only measures how much we wrote, not what we said or why we stopped. Three chats are a small sample, and a friendship is much larger than a chat: calls, meetings, everything that happened outside the screen is not here.</p></div></section>
+<div class="ab-end"><p>Here there were 871 messages. Now there are 3.</p><p>The silence made no sound. It just kept growing.</p><div class="one"></div></div>
+</article></dialog>
+<dialog id="dRec" aria-label="Fragment"><canvas id="rdust" aria-hidden="true"></canvas><canvas id="dustfx" aria-hidden="true"></canvas><button class="x" data-close aria-label="Close">×</button><p class="rh rh-l">Stay with a photo a little longer, and its colour comes back.</p><p class="rh rh-r">What we stop holding slowly goes quiet.</p><div class="rec" id="recBody" tabindex="-1" autofocus></div></dialog>
+<dialog id="dPer" aria-label="Person"><canvas class="stain2" id="stain2" aria-hidden="true"></canvas><button class="x" data-close aria-label="Close">×</button><div class="pd" id="perBody" tabindex="-1" autofocus></div></dialog>
+
+<script>
+{
+/* FRAGMENTS. When the photos arrive, put each path (or data: URI) in img. */
+/* the real day each photo was taken, 01 to 21 */
+const FR_DATES=['2023-06-25','2023-04-05','2023-04-09','2024-06-08','2023-09-07','2024-03-18','2023-09-16','2024-05-23','2025-05-31','2023-04-12','2024-03-26','2023-04-14','2025-07-26','2025-06-14','2023-09-15','2024-07-02','2023-05-01','2022-11-10','2025-06-01','2025-03-13','2023-03-08'];
+const fmtDate=d=>{const [y,m,dd]=d.split('-');return `${+dd} ${['January','February','March','April','May','June','July','August','September','October','November','December'][m-1]} ${y}`};
+const FR=[
+ ['Two wheels, no hurry','We rode until the road ran out, and nobody wanted to turn back.'],
+ ['After dinner','The plates were long cleared, but the talking kept the night awake.'],
+ ['The same bad idea','Two shaved heads, and a laugh so loud it must still be echoing somewhere.'],
+ ['Eighteen','A ball in the air and a whole year ahead of us, still weightless.'],
+ ['Around the village','Nothing planned, nowhere to be. That was the whole plan.'],
+ ['On film','We waited weeks to see this moment, and it was worth the wait.'],
+ ['Chalk and cues','Nobody kept the score, only the jokes between the shots.'],
+ ['Back to school','The classrooms looked smaller. They still fed us like children.'],
+ ['Eighteen, underwater','Everyone in the water, as if the summer could be held there.'],
+ ['After the credits','The film ended, and the real conversation began.'],
+ ['All of us in one mirror','We climbed the stairs just to fit everyone in the frame.'],
+ ['From the stands','We shouted his name as if our voices could carry him.'],
+ ['Far from home','An island, a night, and the feeling that it would never end.'],
+ ['Festa major','The whole village dancing, and us somewhere in the middle of it.'],
+ ['Dice, late','Nowhere else we would rather have been losing.'],
+ ['Following the water','Wet shoes, cold streams, and no reason to hurry back.'],
+ ['On the way','They never knew I took this. I wanted to keep them just like that.'],
+ ['Another candle','One more year, and all of us still around the same table.'],
+ ['Before the match','Laces tied, nerves shared, side by side as always.'],
+ ['Winners and losers','Half of us gloating, half of us sulking, all of us there.'],
+ ['One last table','Plates passing from hand to hand, as if it would always be this easy.']
+].map(([t,x],k)=>{const n=String(k+1).padStart(2,'0'),date=FR_DATES[k];return {t,x,n,date,img:`assets/img/${n}.jpg`}});
+
+/* Desktop positions taken from the prototype: [x, y, w, h] in % of each zone */
+const A=[[1.8,8.1,8.2,31.4],[16.7,8.1,12.8,16.7],[16.1,29.4,6.3,10.2],[10,48.9,19,5.3],[36.3,0,15.2,38.3],[58.2,8.1,16.7,22.6],[36.3,54.3,9.4,12],[6.5,64.6,13.7,19.9],[28.2,84.2,14.8,12.2],[53.7,66.3,12.4,16.2],[74.4,42.9,6.3,10.3],[77.6,18.1,13.8,18.2],[84.5,41.8,13.7,11.4],[77.6,59.9,18.9,32.6]];
+const B=[[4,6,14,16],[71,15,12,10],[39,27,11,13],[9,47,8,10],[62,56,9,7],[29,73,6,8],[81,87,5,6]];
+const DA=[[13.2,26.6],[42.7,11.2],[48.3,39],[67.7,36.1],[92.1,24.1],[98.8,7.9],[.4,45.2],[23.4,69.1],[10.4,86.1],[84.8,63.9],[47,98.7]];
+const DB=[[26,14,2],[90,33,1.6],[55,44,1.4],[19,63,1.1],[47,85,.9],[73,76,.7]];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pic=(src,alt,lazy)=>src?`<img src="${esc(src)}" alt="${esc(alt)}"${lazy?' loading="lazy"':''} decoding="async">`:'';
+const rnd=seed=>{let s=seed;return()=>(s=s*16807%2147483647)/2147483647};
+
+/* box: CSS for left/top/width/height */
+const frag=(k,box,fade)=>{
+ const r=rnd(k*7+3),f=FR[k];
+ const sg=()=>(r()<.5?-1:1)*(.55+r()*.45);
+ const dv=`--d:${(16+r()*10).toFixed(1)}s;--dl:-${(r()*14).toFixed(1)}s;--x:${(sg()*38).toFixed(0)}px;--y:${(sg()*34).toFixed(0)}px;--r:${(sg()*2.2).toFixed(2)}deg`;
+ return `<button class="frag" data-f="${k}" style="${box};opacity:${fade}" aria-label="Fragment ${f.n}: ${esc(f.t)}"><span class="drift" style="${dv}"><span class="im">${pic(f.img,f.t,k>13)}</span><span class="n tw">${f.n}</span></span></button>`;
+};
+const pct=p=>`left:${p[0]}%;top:${p[1]}%;width:${p[2]}%;height:${p[3]}%`;
+const px=(x,y,w,h)=>`left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:${w.toFixed(0)}px;height:${h.toFixed(0)}px`;
+let dk=0;
+const fl=()=>{const r=rnd(++dk*13+5),v=()=>((r()<.5?-1:1)*(14+r()*22)).toFixed(0)+'px';return `--d:${(18+r()*10).toFixed(1)}s;--dl:-${(r()*12).toFixed(1)}s;--x1:${v()};--y1:${v()};--x2:${v()};--y2:${v()};--x3:${v()};--y3:${v()}`};
+const dot=(x,y,d,op)=>`<span class="dot" style="left:${x}%;top:${y}%;width:${d};height:${d};translate:-50% -50%;opacity:${op};${fl()}"></span>`;
+
+const zA=document.getElementById('zA'),zB=document.getElementById('zB');
+const TITLE='<h1 class="title" id="title">The archaeology of silence</h1><button class="seed" aria-label="Enter"><span class="bl tw" aria-hidden="true">enter</span></button>';
+const layout=()=>{
+ dk=0;
+ const W=document.documentElement.clientWidth;
+ if(W>700){
+  zA.style.height='';zB.style.height='';
+  zA.innerHTML=TITLE+A.map((p,k)=>frag(k,pct(p),1)).join('')+DA.map(d=>dot(d[0],d[1],'2.5vw',.85)).join('');
+  zB.innerHTML=B.map((p,k)=>frag(14+k,pct(p),(1-k*.09).toFixed(2))).join('')+DB.map((d,k)=>dot(d[0],d[1],d[2]+'vw',(.8-k*.1).toFixed(2))).join('');
+ }else{
+  /* phone: the first six around the title, the rest in two loose columns */
+  const H=Math.min(Math.max(window.innerHeight,600),W*2.3),r=rnd(11);let a='',b='';
+  [[4,9,36,22],[56,8,40,14],[45,25,23,9],[6,62,38,16],[58,60,36,22],[28,83,30,11]].forEach((s,k)=>{a+=frag(k,px(s[0]*W/100,s[1]*H/100,s[2]*W/100,s[3]*H/100),1)});
+  [[18,33,'8vw'],[88,38,'9vw'],[50,57,'6vw'],[4,88,'10vw'],[92,95,'7vw']].forEach(d=>a+=dot(d[0],d[1],d[2],.85));
+  let y=30;
+  for(let k=6;k<21;k++){
+   const w=W*(.42-.013*(k-6))*(.85+r()*.3),h=w*(.6+r()*.7),x=(k%2?W*.94-w:W*.06)+(r()-.5)*W*.06;
+   b+=frag(k,px(x,y,w,h),(1-(k-6)*.045).toFixed(2));
+   if(k%3===0){const d=Math.max(6,16-(k-6)*.7);b+=`<span class="dot" style="left:${(k%2?W*.14:W*.82).toFixed(0)}px;top:${(y+h*.5).toFixed(0)}px;width:${d}px;height:${d}px;opacity:.8;${fl()}"></span>`}
+   y+=h*.7+44+(k-6)*8;
+  }
+  zA.style.height=H+'px';zA.innerHTML=TITLE+a;
+  zA.querySelector('.title').style.cssText='width:88%;top:42%';zA.querySelector('.seed').style.top='calc(42% + 80px)';
+  zB.style.height=(y+60)+'px';zB.innerHTML=b;
+ }
+};
+let lastW=0;
+const ro=new ResizeObserver(()=>{const W=document.documentElement.clientWidth;if(W!==lastW){lastW=W;layout()}});
+ro.observe(document.body);
+
+
+
+/* CHAT DATA, from the research (Figma, narrativa / data): messages per month as [theirs, Quim's], from the first month; and messages a day, busiest year and 2026 */
+const DATA={Armand:{y:2021,m:8,d:'186,174 451,392 183,223 129,142 221,195 245,257 192,162 114,120 83,67 131,110 127,162 128,147 179,146 512,520 153,121 169,178 72,60 291,272 99,120 136,107 257,295 204,230 56,50 57,61 100,110 122,149 36,43 160,153 42,52 65,74 203,198 159,134 62,59 61,68 189,155 59,68 33,42 22,25 97,100 32,40 22,28 45,43 14,11 68,57 40,36 17,17 91,82 27,25 28,28 98,83 44,54 52,47 13,12 18,19 45,53 7,7 10,8 42,36 8,7 8,7 7,8 21,24',day:[15.4,2021,1.2]},Guillem:{y:2022,m:6,d:'163,194 163,177 331,305 138,182 152,161 121,146 182,157 30,28 106,111 36,34 64,69 155,154 75,84 126,123 113,96 74,101 309,249 436,435 84,79 91,96 111,116 149,154 161,160 168,163 147,143 100,98 62,58 65,64 186,195 89,65 96,96 111,125 145,126 41,34 84,62 102,114 76,63 60,75 128,121 21,8 18,12 76,64 59,61 4,8 2,1 1,2 34,30 96,94 27,29 11,15 25,76 9,12',day:[12.9,2022,2.0]},'Cesc':{y:2022,m:2,d:'112,160 72,102 250,248 122,137 45,46 112,118 65,75 344,322 86,107 222,255 428,427 418,430 187,251 96,141 88,112 103,136 131,176 107,101 315,308 44,57 96,105 189,234 260,254 73,97 117,138 231,317 104,101 48,47 120,155 38,41 199,221 50,70 57,58 39,44 109,158 56,61 27,36 101,97 69,68 64,93 51,67 31,34 65,87 37,51 50,47 47,54 21,24 31,45 13,12 23,22 55,51 27,26 30,29 8,12 25,30 14,20',day:[12.8,2023,1.7]},Sandro:{y:2024,m:2,d:'55,53 174,161 226,252 585,567 659,559 435,401 343,335 320,395 330,328 294,245 226,249 225,232 201,158 155,158 120,108 94,83 45,44 22,21 16,14 11,11 8,8 9,9 5,6 5,4 3,4 6,6 3,3 2,2 4,4 2,2 1,1 3,3 2,2',day:[22.1,2024,0.2]}};
+/* PEOPLE. Put a portrait in img and photos in gallery when they arrive. */
+const PEOPLE=[
+ {tag:'Armand.01',yr:'2021 — 2026',note:'Laughing until it hurt, meeting less and less, laughing the same when we do',txt:'Nobody has ever made me laugh like Armand. We met later than the others, but the laughter came at once and never left. After school the messages grew fewer, and we stopped making the effort to see each other. When we do meet, I laugh the way I always did. It is the time in between that makes me sad.',img:'',big:['assets/img/armand/02.jpg',.75],small:['assets/img/armand/01.jpg','assets/img/armand/03.jpg','assets/img/armand/05.jpg','assets/img/armand/07.jpg'],gallery:[['assets/img/armand/01.jpg',.75],['assets/img/armand/03.jpg',.75],['assets/img/armand/04.jpg',1.333],['assets/img/armand/05.jpg',1.333],['assets/img/armand/06.jpg',.5625],['assets/img/armand/07.jpg',.75],['assets/img/armand/08.jpg',1.333]],c:['36%','6%']},
+ {tag:'Guillem.02',yr:'2022 — 2026',note:'Nursery school, the same classes, the same football pitch, growing up side by side',txt:'Guillem was my first friend, back in nursery school. We grew up side by side: the same classrooms, the same football pitch, inseparable as children. Then each of us chose a different degree, and for the first time we were not in the same room every day. Nothing ever went wrong between us. We simply write to each other less, and that makes me sad.',img:'assets/img/guillem/portrait.jpg',big:['assets/img/guillem/portrait.jpg',.75],small:['assets/img/guillem/03.jpg','assets/img/guillem/05.jpg','assets/img/guillem/09.jpg','assets/img/guillem/01.jpg'],gallery:[['assets/img/guillem/01.jpg',0.75],['assets/img/guillem/02.jpg',0.75],['assets/img/guillem/03.jpg',0.75],['assets/img/guillem/04.jpg',0.75],['assets/img/guillem/06.jpg',0.6667],['assets/img/guillem/07.jpg',0.5622],['assets/img/guillem/08.jpg',0.5622],['assets/img/guillem/09.jpg',1.333],['assets/img/guillem/10.jpg',0.75],['assets/img/guillem/11.jpg',0.75]],c:['4%','28%']},
+ {tag:'Cesc.03',yr:'2022 — 2026',note:'Secondary school, a friendship that grew close fast, telling each other everything',txt:'I met Cesc later, in secondary school, but in very little time he became someone I told everything to. Then our group of friends slowly came apart and split in two. There was never a problem between us. Only the trust we had, which faded little by little.',img:'assets/img/cesc/01.jpg',big:['assets/img/cesc/01.jpg',1.3333],small:['assets/img/cesc/02.jpg','assets/img/cesc/03.jpg','assets/img/cesc/04.jpg','assets/img/cesc/05.jpg'],gallery:[['assets/img/cesc/02.jpg',0.75],['assets/img/cesc/03.jpg',1.3333],['assets/img/cesc/04.jpg',1.3333],['assets/img/cesc/05.jpg',0.5622],['assets/img/cesc/06.jpg',0.75],['assets/img/cesc/07.jpg',0.75],['assets/img/cesc/08.jpg',1.3333],['assets/img/cesc/09.jpg',0.75],['assets/img/cesc/10.jpg',0.6667],['assets/img/cesc/11.jpg',1.3333],['assets/img/cesc/12.jpg',1.3333],['assets/img/cesc/13.jpg',1.3333],['assets/img/cesc/14.jpg',0.75],['assets/img/cesc/15.jpg',0.6644],['assets/img/cesc/16.jpg',0.8067],['assets/img/cesc/17.jpg',0.75]],c:['14%','18%']},
+ {tag:'Sandro.04',yr:'2024 — 2026',note:'A friend of a friend, the same music, clothes, films and art, a trip in the first year',txt:'I met Sandro late, through a friend of a friend. We had not known each other for long, but we kept finding the same things: the same music, the same way of dressing, the same films, the same love for art. We connected so fast that we travelled together the very year we met. Then, almost suddenly, it slipped. We belonged to very different groups, we did not live close, and neither of us made the effort to keep the bond going. The friendship simply faded.',img:'assets/img/sandro/01.jpg',big:['assets/img/sandro/01.jpg',.7325],small:['assets/img/sandro/07.jpg','assets/img/sandro/04.jpg','assets/img/sandro/05.jpg','assets/img/sandro/03.jpg'],gallery:[['assets/img/sandro/05.jpg',0.67],['assets/img/sandro/06.jpg',0.7058],['assets/img/sandro/07.jpg',0.7569],['assets/img/sandro/08.jpg',0.7614],['assets/img/sandro/03.jpg',0.6833],['assets/img/sandro/04.jpg',0.7576],['assets/img/sandro/02.jpg',0.7557]],dates:['2024-12-07','2025-04-12','2025-07-19','2024-04-20','2024-07-14','2024-07-16','2024-07-18','2024-10-05'],c:['50%','30%']}
+];
+/* a few blue dots float at random on the white half of each person, like on the first screen, away from the photo and the name */
+const pnDots=(k,big)=>{const r=rnd(k*71+29+(big?503:0)),n=3+Math.floor(r()*3);let h='',tries=0,pts=[];
+ while(pts.length<n&&tries++<80){const x=6+r()*88,y=6+r()*76;if(!big&&x>30&&x<70&&y>24&&y<76)continue;if(pts.some(q=>Math.hypot(q[0]-x,q[1]-y)<18))continue;pts.push([x,y])}
+ for(const [x,y] of pts)h+=dot(x.toFixed(1),y.toFixed(1),(.6+r()*1.3).toFixed(2)+'vw',(.72+r()*.18).toFixed(2));return h};
+document.getElementById('plist').innerHTML=PEOPLE.map((p,k)=>{
+ const [n,num]=p.tag.split('.'),[bs,ar]=p.big,f=p.face;
+ return `<button class="pn" data-p="${k}" aria-label="Open ${esc(p.tag)}">
+ <span class="pn-w">${pnDots(k)}<span class="pn-s">${p.small.map((src,i)=>pic(src,'',true).replace('<img','<img'+(i?'':' class="on"'))).join('')}</span><span class="pn-n" data-t="${esc(n)}">${esc(n)}</span><span class="pn-k">${esc(num)}</span>${p.img?'':''}</span>
+ <span class="pn-b">${pnDots(k,1)}<span class="pn-bx"><span class="pn-bi" style="--ar:${ar||.75}">${pic(bs,n,true)}${f?`<span class="circ" style="left:${f[0]}%;top:${f[1]}%;width:${f[2]}%"></span>`:''}</span></span></span>
+</button>`}).join('');
+{
+ const pans=[...document.querySelectorAll('#plist .pn')];
+ /* the big photo lags behind the scroll at half speed; the small one stays centred in its white half */
+ let raf=0;
+ const par=()=>{raf=0;const vh=innerHeight;for(const pn of pans){const t=pn.getBoundingClientRect().top;if(t>vh||t<-vh)continue;const o=(-.5*t).toFixed(1);pn.querySelector('.pn-bx').style.transform=`translate3d(0,${o}px,0)`}};
+ addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(par)},{passive:true});addEventListener('resize',par);par();
+ /* the small photo flicks through a few pictures, like a tiny slideshow */
+ const vis=new Set();
+ const io=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?vis.add(e.target):vis.delete(e.target);if(e.isIntersecting&&e.intersectionRatio>.55)scramble(e.target.querySelector('.pn-n'))}),{threshold:[0,.55]});
+ pans.forEach(pn=>io.observe(pn));
+ setInterval(()=>{for(const pn of vis){const ims=pn.querySelectorAll('.pn-s img');if(ims.length<2)continue;let i=[...ims].findIndex(im=>im.classList.contains('on'));ims[i].classList.remove('on');ims[(i+1)%ims.length].classList.add('on')}},650);
+ /* the name resolves out of random letters when its panel arrives */
+ const AB='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+ window.scrambleName=el=>scramble(el);
+ function scramble(el){
+  if(el.dataset.busy)return;el.dataset.busy=1;const T=el.dataset.t,t0=performance.now(),D=700;
+  const go=now=>{const q=Math.min(1,(now-t0)/D),n=Math.floor(q*T.length);el.textContent=T.slice(0,n)+[...T.slice(n)].map(c=>c===' '?' ':AB[Math.floor(Math.random()*AB.length)]).join('');if(q<1)requestAnimationFrame(go);else{el.textContent=T;setTimeout(()=>delete el.dataset.busy,1500)}};
+  requestAnimationFrame(go);
+ }
+ /* "open" ring that follows the mouse over a person */
+ const op=document.createElement('div');op.className='opn tw';op.innerHTML='<span>open</span>';document.body.appendChild(op);
+ let mx=0,my=0,ox=0,oy=0,orf=0;
+ const fol=()=>{ox+=(mx-ox)*.09;oy+=(my-oy)*.09;op.style.transform=`translate3d(${ox.toFixed(1)}px,${oy.toFixed(1)}px,0)`;orf=(Math.abs(mx-ox)+Math.abs(my-oy)>.3)?requestAnimationFrame(fol):0};
+ document.getElementById('plist').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;if(!op.classList.contains('on')){ox=mx;oy=my;op.classList.add('on')}if(!orf)orf=requestAnimationFrame(fol)});
+ document.getElementById('plist').addEventListener('pointerleave',()=>op.classList.remove('on'));
+}
+/* the true aspect of each big photo, so it always fills its half (and the dot stays on the face) */
+document.querySelectorAll('#plist .pn-bi img').forEach(im=>{const set=()=>{if(im.naturalWidth)im.parentNode.style.setProperty('--ar',(im.naturalWidth/im.naturalHeight).toFixed(4))};im.complete?set():im.addEventListener('load',set)});
+
+/* TRACES: replace with the real last messages of each chat */
+const T=["we should meet up soon!!","hahaha yes","how are you??","sorry, just saw this","happy birthday!!","we have to meet up, no excuses","miss you","after exams, I promise","how was the trip?","I'll call you this week","ok!","hope everything's going well","send me that song again","soon"];
+const strip=(o,c)=>{const a=T.slice(o).concat(T.slice(0,o)).map(t=>`<span class="bub">${esc(t)}</span>`).join('');return `<div class="row ${c}">${a}${a}</div>`};
+document.getElementById('tr').innerHTML=strip(0,'')+strip(5,'r')+strip(9,'s');
+
+/* A MESSAGE TO NOBODY: what you write is never sent or kept; when you let it go, the words come apart into blue dust
+   that stays floating over the page */
+{
+ const f=document.getElementById('unF'),ta=document.getElementById('unT'),cv=document.getElementById('mdust'),c=cv.getContext('2d');
+ let P=[],W=0,Hh=0,raf=0,last=0,mouse=null,fed=0,swell=1,swellT=1;
+ const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;Hh=innerHeight;cv.width=W*d;cv.height=Hh*d;c.setTransform(d,0,0,d,0,0)};
+ size();addEventListener('resize',size);
+ const fit=()=>{ta.style.height='auto';ta.style.height=ta.scrollHeight+'px';f.classList.toggle('has',!!ta.value.trim())};
+ ta.addEventListener('input',fit);
+ ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();f.requestSubmit()}});
+ /* lay the words out as the field shows them, centred line by line */
+ const lines=(ctx,text,maxW)=>{const out=[];for(const para of text.split('\n')){let line='';for(const w of para.split(/\s+/)){const t=line?line+' '+w:w;if(ctx.measureText(t).width>maxW&&line){out.push(line);line=w}else line=t}out.push(line)}return out};
+ f.addEventListener('submit',e=>{
+  e.preventDefault();const text=ta.value.trim();if(!text)return;
+  const r=ta.getBoundingClientRect(),cs=getComputedStyle(ta),fs=parseFloat(cs.fontSize),lh=parseFloat(cs.lineHeight)||fs*1.5;
+  const S=2,off=document.createElement('canvas'),o=off.getContext('2d');off.width=Math.ceil(r.width*S);off.height=Math.ceil(r.height*S);
+  o.scale(S,S);o.font=`${fs}px "Kaisei Decol", Georgia, serif`;o.textAlign='center';o.textBaseline='middle';o.fillStyle='#000';
+  const L=lines(o,text,r.width),top=parseFloat(cs.paddingTop)||0;
+  L.forEach((ln,i)=>o.fillText(ln,r.width/2,top+lh*(i+.5)));
+  const d=o.getImageData(0,0,off.width,off.height).data,now=performance.now(),step2=2;const k1=Math.random()*6.3,k2=Math.random()*6.3,k3=Math.random()*6.3;
+  ta.value='';fit();
+  for(let y=0;y<off.height;y+=step2)for(let x=0;x<off.width;x+=step2){
+   const a=d[(y*off.width+x)*4+3];if(a<90)continue;
+   const px=r.left+x/S,py=r.top+y/S+scrollY;
+   /* the grains let go unevenly, in patches all over the words, so they crumble rather than vanish */
+   const th=.05+.32*(.5+.5*Math.sin(x*.011+k1)*Math.cos(y*.03+k2))+.18*(.5+.5*Math.sin(x*.047+y*.021+k3))+.3*Math.random();
+   const par={x:px,y:py,vx:0,vy:0,t:now+th*1000,keep:Math.random()<.92,rad:.45+Math.pow(Math.random(),1.6)*1.3,life:2000+Math.random()*2600,ph:Math.random()*6.283,dep:Math.pow(Math.random(),.8),tx:Math.random()};P.push(par);
+   for(let m=1;m<9;m++)P.push({par,x:px,y:py,vx:0,vy:0,t:now+th*1000+900+Math.random()*7000,keep:Math.random()<.92,rad:.45+Math.pow(Math.random(),1.6)*1.3,life:2000+Math.random()*2600,ph:Math.random()*6.283,dep:Math.pow(Math.random(),.8),tx:Math.random()});
+  }
+  if(P.length>24000)P.splice(0,P.length-24000);
+  if(!raf){last=now;raf=requestAnimationFrame(tick)}
+ });
+ /* the dust lives on the page, from just under the people down to the end: it rises above the message but never into the people */
+ document.addEventListener('pointermove',e=>{mouse=[e.clientX,e.clientY+scrollY]},{passive:true});
+ addEventListener('scroll',()=>{if(P.length&&!raf){last=performance.now();raf=requestAnimationFrame(tick)}},{passive:true});
+ const ppl=document.getElementById('unsent'),peo=document.getElementById('people'),endDot=document.getElementById('endDot');let gather=0;
+ /* the blue dot at the very end calls all the dust home: it streams into the dot, which swells and closes over it */
+ /* the words of the ending, split so they can surface one by one */
+ {const t=document.getElementById('endT');let i=0;t.querySelectorAll('h2,p').forEach(el=>{el.innerHTML=el.textContent.trim().split(/\s+/).map(w=>`<span class="w" style="--i:${i++}">${w}</span>`).join(' ')})}
+ /* once the dust is in, the dot exhales: it softens and fades into a glow, and the words surface out of it while it goes */
+ const closeEnd=()=>{const sec=endDot.closest('.end'),s0=swell;endDot.style.scale='';swell=swellT=1;
+  endDot.animate([{transform:`scale(${s0})`,filter:'blur(0)',opacity:1},{transform:`scale(${s0*1.12})`,filter:'blur(1px)',opacity:1,offset:.25},{transform:`scale(${s0*2.4})`,filter:'blur(18px)',opacity:0}],{duration:2000,easing:'cubic-bezier(.33,0,.2,1)',fill:'forwards'});
+  setTimeout(()=>{sec.classList.add('closed');document.getElementById('endT').removeAttribute('aria-hidden')},700)};
+ endDot.addEventListener('click',()=>{if(gather)return;endDot.classList.add('gath');if(!P.length){closeEnd();return}gather=performance.now();{const b=endDot.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2+scrollY;
+  /* nearer grains feel the pull first, then it spreads outwards like a slow breath in, each grain at its own pace */
+  P.forEach(q=>{const d=Math.hypot(q.x-cx,q.y-cy);q.gd=Math.min(1800,d*.45)+Math.random()*800;q.acc=.95+Math.random()*.6;q.keep=true;if(q.t>gather)q.t=gather})};if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}});
+ const tick=now=>{
+  raf=0;const dt=Math.min(3,(now-last)/16.7);last=now;c.clearRect(0,0,W,Hh);c.fillStyle='#2340e0';
+  const sy=scrollY,TOP=peo.getBoundingClientRect().bottom+sy+12,BOT=document.documentElement.scrollHeight;
+  P=P.filter(q=>(q.keep||now-q.t<q.life)&&!q.done);
+  let ex=0,ey=0;if(gather){const b=endDot.getBoundingClientRect();ex=b.left+b.width/2;ey=b.top+b.height/2+sy}
+  for(const q of P){
+   const a=now-q.t;
+   if(a<0){if(!q.par){c.globalAlpha=1;c.fillRect(q.x,q.y-sy,1.1,1.1)}continue}
+   if(!q.go&&q.par){q.x=q.par.x+(Math.random()-.5)*6;q.y=q.par.y+(Math.random()-.5)*6;q.vx=q.par.vx;q.vy=q.par.vy;q.go=1;q.par=null;q.born=now}
+   if(!q.go){q.go=1;q.vx=(Math.random()-.5)*3.2;q.vy=-Math.random()*1.6+.4}
+   q.vx+=(Math.sin(q.y*.005+now*.0003+q.ph*.25)*.05+.004)*dt;q.vy+=(Math.cos(q.x*.0045+now*.00025+q.ph*.25)*.04-.008*Math.max(0,1-a/2000))*dt;
+   /* each grain slowly sinks towards its own depth, between the message and the end of the page, so one message fills it all */
+   const gy=TOP+50+q.dep*(BOT-TOP-110),gx=W*(.03+.94*q.tx),ag=Math.min(1,a/2500);
+   if(!gather){q.vy+=Math.max(-.03,Math.min(.07,(gy-q.y)*.00018))*ag*dt;q.vx+=Math.max(-.05,Math.min(.05,(gx-q.x)*.00025))*ag*dt}
+   if(mouse){const dx=q.x-mouse[0],dy=q.y-mouse[1],d2=dx*dx+dy*dy;if(d2<4900&&d2>1){const dd=Math.sqrt(d2),k=(1-dd/70)*.45*dt;q.vx+=dx/dd*k;q.vy+=dy/dd*k}}
+   if(gather&&now-gather>q.gd){const dx=ex-q.x,dy=ey-q.y,dd=Math.hypot(dx,dy)||1,g=Math.min(1,(now-gather-q.gd)/1800);
+    /* no whirl: each grain is drawn straight in, but drifts on its own soft current on the way, which fades as it nears the dot */
+    const wob=.55*Math.min(1,dd/240),nx=Math.sin(q.y*.009+now*.0011+q.ph*2),ny=Math.cos(q.x*.009+now*.0009+q.ph*3);
+    q.vx+=(dx/dd*q.acc+nx*wob)*g*dt;q.vy+=(dy/dd*q.acc+ny*wob)*g*dt;if(dd<20||(dd<60&&now-gather-q.gd>5000)){q.done=1;fed++;continue}}
+   const dm=Math.pow(gather?.9:.96,dt);q.vx*=dm;q.vy*=dm;q.x+=q.vx*dt;q.y+=q.vy*dt;
+   if(!gather){if(q.x<-4)q.x+=W+8;else if(q.x>W+4)q.x-=W+8}
+   if(q.y<TOP+30){q.vy+=(TOP+30-q.y)*.004*dt;if(q.y<TOP){q.y=TOP;q.vy=Math.abs(q.vy)}}else if(q.y>BOT-6){q.y=BOT-6;q.vy=-Math.abs(q.vy)}
+   const vy2=q.y-sy;if(vy2<-6||vy2>Hh+6)continue;
+   const al=(q.keep?Math.max(.4,.8-a/9000):.8*Math.max(0,1-a/q.life))*(q.born?Math.min(1,(now-q.born)/900):1);
+   c.globalAlpha=al;c.beginPath();c.arc(q.x,vy2,a<300?1.1:q.rad,0,6.283);c.fill();
+  }
+  c.globalAlpha=1;
+  if(fed){swellT=Math.min(1.7,swellT+fed*.0007);fed=0}
+  swell+=(swellT-swell)*Math.min(1,.05*dt);
+  if(gather&&!P.length){gather=0;closeEnd()}
+  else if(gather)endDot.style.scale=swell;
+  if(P.length)raf=requestAnimationFrame(tick);
+ };
+}
+
+/* INTRO DUST: on the empty first screen, a fine blue dust floats over the whole page and gives way to the cursor */
+{
+ const cv=document.getElementById('idust'),c=cv.getContext('2d'),H=document.documentElement;
+ let P=[],W=0,Hh=0,mouse=null,raf=0,last=0,t0=performance.now();
+ const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;Hh=innerHeight;cv.width=W*d;cv.height=Hh*d;c.setTransform(d,0,0,d,0,0);
+  const n=Math.round(W*Hh/700);while(P.length<n)P.push({x:Math.random()*W,y:Math.random()*Hh,vx:0,vy:0,r:.45+Math.pow(Math.random(),2)*1.5,a:.3+Math.random()*.6,ph:Math.random()*6.283});P.length=n};
+ const step=now=>{
+  raf=0;const on=H.classList.contains('intro');
+  if(!on&&getComputedStyle(cv).opacity<.01){c.clearRect(0,0,W,Hh);return}
+  const dt=Math.min(3,(now-last)/16.7),t=now-t0;last=now;
+  c.clearRect(0,0,W,Hh);c.fillStyle='#2340e0';
+  for(const q of P){
+   if(!reduceM){q.vx+=(Math.sin(q.y*.005+t*.00022+q.ph)*.02+.004)*dt;q.vy+=(Math.cos(q.x*.0045+t*.00018+q.ph)*.018-.003)*dt}
+   if(mouse){const dx=q.x-mouse[0],dy=q.y-mouse[1],d2=dx*dx+dy*dy;if(d2<6400&&d2>1){const d=Math.sqrt(d2),f=(1-d/80)*.55*dt;q.vx+=dx/d*f;q.vy+=dy/d*f}}
+   const dm=Math.pow(.955,dt);q.vx*=dm;q.vy*=dm;q.x+=q.vx*dt;q.y+=q.vy*dt;
+   if(q.x<-4)q.x+=W+8;else if(q.x>W+4)q.x-=W+8;if(q.y<-4)q.y+=Hh+8;else if(q.y>Hh+4)q.y-=Hh+8;
+   c.globalAlpha=q.a;c.beginPath();c.arc(q.x,q.y,q.r,0,6.283);c.fill();
+  }
+  c.globalAlpha=1;raf=requestAnimationFrame(step);
+ };
+ const wake=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(step)}};
+ size();addEventListener('resize',size);wake();
+ document.addEventListener('pointermove',e=>{mouse=[e.clientX,e.clientY];if(H.classList.contains('intro'))wake()},{passive:true});
+ document.addEventListener('pointerleave',()=>{mouse=null});
+ new MutationObserver(()=>{if(H.classList.contains('intro'))wake()}).observe(H,{attributes:true,attributeFilter:['class']});
+}
+
+/* STAIN: the cursor leaves a trail of fine blue dust, about as wide as the old aura, that drifts apart and fades away */
+{
+ const scA=document.getElementById('stain'),LIFE=2200;
+ let scB=document.getElementById('stain2');
+ let sc=scA,sx=scA.getContext('2d');
+ let pts=[],G=[],mouse=null,f=null,run=false,inD=false,lp=null;
+ const dPer=document.getElementById('dPer'),peoEl=document.getElementById('people'),peoB=()=>peoEl.getBoundingClientRect().bottom+scrollY;
+ const home=()=>{const want=dPer.open;if(want===inD)return;inD=want;pts=[];G=[];f=null;mouse=null;lp=null;if(sx)sx.clearRect(0,0,sc.width,sc.height);if(want){const n=document.createElement('canvas');n.className='stain2';n.setAttribute('aria-hidden','true');scB.replaceWith(n);scB=n}sc=want?scB:scA;size();sx=null};
+ const size=()=>{const d=Math.min(devicePixelRatio||1,2);sc.width=Math.ceil(innerWidth*d);sc.height=Math.ceil(innerHeight*d);(sx||sc.getContext('2d')).setTransform(d,0,0,d,0,0)};
+ size();addEventListener('resize',size);
+ const gauss=()=>(Math.random()+Math.random()+Math.random()-1.5)/1.5;
+ const frame=now=>{
+  if(mouse){
+   if(!f)f={x:mouse.x,y:mouse.y};
+   f.x+=(mouse.x-f.x)*.08;f.y+=(mouse.y-f.y)*.08;
+   /* grains are laid along the path, more where the cursor moves, scattered across a soft band */
+   if(!lp)lp={x:f.x,y:f.y};
+   const dd=Math.hypot(f.x-lp.x,f.y-lp.y),n=Math.min(60,Math.round(dd*1.6));
+   for(let i=0;i<n;i++){const u=Math.random(),x=lp.x+(f.x-lp.x)*u,y=lp.y+(f.y-lp.y)*u,a=Math.random()*6.283,rr=Math.abs(gauss())*55;
+    G.push({x:x+Math.cos(a)*rr,y:y+Math.sin(a)*rr,vx:Math.cos(a)*(.15+Math.random()*.35),vy:Math.sin(a)*(.15+Math.random()*.35),t:now,r:.45+Math.pow(Math.random(),1.8)*1.3,al:.45+Math.random()*.45,ph:Math.random()*6.283,life:LIFE*(.6+Math.random()*.6)})}
+   if(dd>0)lp={x:f.x,y:f.y};
+  }
+  G=G.filter(q=>now-q.t<q.life);if(G.length>9000)G.splice(0,G.length-9000);
+  if(!sx){sx=sc.getContext('2d');size()}
+  sx.clearRect(0,0,innerWidth,innerHeight);sx.fillStyle='#2340e0';
+  const ox=inD?0:scrollX,oy=inD?0:scrollY;
+  for(const q of G){
+   const k=(now-q.t)/q.life;
+   q.vx+=Math.sin(q.y*.01+now*.0004+q.ph)*.012;q.vy+=Math.cos(q.x*.01+now*.00035+q.ph)*.012;
+   q.vx*=.985;q.vy*=.985;q.x+=q.vx;q.y+=q.vy;
+   sx.globalAlpha=q.al*Math.min(1,k*8)*Math.pow(1-k,1.3);sx.beginPath();sx.arc(q.x-ox,q.y-oy,q.r,0,6.283);sx.fill();
+  }
+  sx.globalAlpha=1;
+  const settled=!mouse||(f&&Math.hypot(mouse.x-f.x,mouse.y-f.y)<1);
+  if(G.length||!settled)requestAnimationFrame(frame);else{run=false;lp=null}
+ };
+ const wake=()=>{if(!run){run=true;requestAnimationFrame(frame)}};
+ document.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse'&&e.pointerType!=='pen')return;
+  if(document.documentElement.classList.contains('intro')||dPer.open){mouse=null;return} /* no aura on the start screen or inside a person */
+  home();
+  if(document.querySelector('dialog[open]')&&!inD)return;
+  /* below the people there is no trail: the message dust has the page to itself */
+  if(e.pageY>peoB()){mouse=null;f=null;lp=null;return}
+  mouse=inD?{x:e.clientX,y:e.clientY}:{x:e.pageX,y:e.pageY};wake();
+ },{passive:true});
+ addEventListener('scroll',()=>{if(G.length)wake()},{passive:true});
+}
+
+/* REEL: photos keep gliding sideways; scrolling over them pushes them faster */
+let reelRun=0;
+const spinReel=reel=>{
+ const row=reel.querySelector('.row');if(!row)return;
+ const id=++reelRun,base=reduceM?0:38;let x=0,v=0,last=performance.now();
+ const half=()=>row.scrollWidth/2;
+ const step=now=>{
+  if(id!==reelRun||!dP.open)return;
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  v*=Math.pow(.04,dt);
+  x-=(base+v)*dt;
+  const h=half();if(h>0){while(x<=-h)x+=h;while(x>0)x-=h}
+  row.style.transform=`translate3d(${x.toFixed(1)}px,0,0)`;
+  requestAnimationFrame(step);
+ };
+ requestAnimationFrame(step);
+ reel.addEventListener('wheel',e=>{
+  const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+  e.preventDefault();v+=d*(e.deltaMode===1?40:1)*3.2;v=Math.max(-4000,Math.min(4000,v));
+ },{passive:false});
+ let tx=null;
+ reel.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')tx=e.clientX});
+ reel.addEventListener('pointermove',e=>{if(tx===null)return;const d=tx-e.clientX;tx=e.clientX;x-=d});
+ const end=()=>{tx=null};reel.addEventListener('pointerup',end);reel.addEventListener('pointercancel',end);
+};
+const reduceM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* INTRO: the seed opens the page; fragments and dots fly in from outside to their places */
+const H=document.documentElement;
+const fly=()=>{
+ const els=[...zA.querySelectorAll('.frag,.dot')];
+ const vw=innerWidth,vh=innerHeight,cx=vw/2,cy=vh*.44,far=Math.hypot(vw,vh)*.75,r=rnd(77),ease='cubic-bezier(.16,1,.3,1)';
+ els.forEach(el=>{
+  const b=el.getBoundingClientRect(),dx=b.left+b.width/2-cx,dy=b.top+b.height/2-cy,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d;
+  const go=far+r()*vw*.25,rot=(r()-.5)*24,delay=120+(d/far)*260+r()*520,dur=2000+r()*900;
+  if(el.classList.contains('dot')){
+   el.animate([{translate:`calc(-50% + ${(ux*go).toFixed(0)}px) calc(-50% + ${(uy*go).toFixed(0)}px)`,scale:.3,opacity:0},{translate:'-50% -50%',scale:1,opacity:el.style.opacity||.85}],{duration:dur,delay,easing:ease,fill:'backwards'});
+  }else{
+   el.animate([{transform:`translate(${(ux*go).toFixed(0)}px,${(uy*go).toFixed(0)}px) rotate(${rot.toFixed(1)}deg) scale(.82)`,opacity:0,filter:'blur(8px)'},{transform:'none',opacity:el.style.opacity||1,filter:'blur(0px)'}],{duration:dur,delay,easing:ease,fill:'backwards'});
+  }
+ });
+ H.classList.remove('entering');
+};
+document.addEventListener('click',e=>{
+ /* the title brings the empty start back */
+ if(e.target.closest('#zA .title')&&!H.classList.contains('intro')){scrollTo({top:0});H.classList.add('intro');return}
+ if(!e.target.closest('.seed')||!H.classList.contains('intro'))return;
+ /* unlocking the scroll can change the page width and rebuild the field, so fly only after that has settled */
+ H.classList.add('entering');H.classList.remove('intro');
+ requestAnimationFrame(()=>requestAnimationFrame(fly));
+});
+
+/* DATA CHART for a person's page */
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmt=v=>v.toLocaleString('en-US');
+const series=n=>{const D=DATA[n];if(!D)return null;return D.d.split(' ').map((p,i)=>{const [a,b]=p.split(',').map(Number),t=D.m+i;return {a,b,y:D.y+Math.floor(t/12),mo:t%12}})};
+function years(n){
+ const S=series(n);if(!S)return null;const Y={};
+ S.forEach(d=>{const o=Y[d.y]||(Y[d.y]={y:d.y,a:0,b:0,m:0});o.a+=d.a;o.b+=d.b;o.m++});
+ return Object.values(Y).map(o=>({...o,da:o.a/(o.m*30.4),db:o.b/(o.m*30.4)}));
+}
+function chart(n){
+ const S=series(n);if(!S)return '';const D=DATA[n],Y=years(n);
+ const last=S[S.length-1],rows=Y.map(o=>`<tr><td>${o.y}</td><td>${o.da.toFixed(1)}</td><td>${o.db.toFixed(1)}</td><td>${o.m}</td></tr>`).join('');
+ return `<div class="pv-d">
+  <div class="gb" role="img" aria-label="Messages a day with ${esc(n)}, year by year, from ${Y[0].da.toFixed(1)} and ${Y[0].db.toFixed(1)} in ${Y[0].y} to ${Y[Y.length-1].da.toFixed(1)} and ${Y[Y.length-1].db.toFixed(1)} in ${Y[Y.length-1].y}.">
+   <canvas class="gq"></canvas><canvas class="ga"></canvas>
+   ${Y.map((o,i)=>`<span class="yl2 tw" data-i="${i}"><b>${o.y}</b><span>${esc(n)} ${o.da.toFixed(1)} · Quim ${o.db.toFixed(1)} a day</span></span>`).join('')}
+  </div>
+  <p class="lgd tw"><span>each cloud is a year: the more dust, the more messages a day</span><span><i style="width:9px;height:9px;background:var(--blue)"></i>${esc(n)}</span><span><i style="width:9px;height:9px;background:#a9a7a2"></i>Quim</span></p>
+  <table class="sr"><caption>Messages a day with ${esc(n)}, by year</caption><tr><th>Year</th><th>${esc(n)}</th><th>Quim</th><th>Months</th></tr>${rows}</table>
+ </div>`;
+}
+function wireChart(dv,n){
+ /* each year is a cloud of the same fine dust as the rest of the site: blue grains for them, grey for Quim.
+    The more they wrote a day, the more dust; it drifts slowly, the cursor stirs it and it settles back */
+ const Y=years(n),box=dv.querySelector('.gb'),cA=dv.querySelector('.ga'),cQ=dv.querySelector('.gq'),xA=cA.getContext('2d'),xQ=cQ.getContext('2d');
+ const labs=[...dv.querySelectorAll('.yl2')],r=rnd(n.length*97+3);
+ const mx=Math.max(...Y.map(o=>Math.max(o.da,o.db))),UNIT=mx/420;
+ const P=[];Y.forEach((o,ci)=>[['a',o.da],['b',o.db]].forEach(([k,v])=>{const c=v>0?Math.max(6,Math.round(v/UNIT)):0;
+  for(let j=0;j<c;j++){const a=r()*6.283,u=Math.pow(r(),.75);P.push({ci,k,a,u,x:0,y:0,vx:0,vy:0,ph:r()*6.283,s:.55+r()*.9,al:.45+r()*.5})}}));
+ const N=Y.map((o,i)=>P.filter(p=>p.ci===i).length),NM=Math.max(...N);
+ let W=0,H=0,cy=0,R0=40,mouse=null,t0=performance.now(),last=t0,placed=false;
+ const size=()=>{
+  const b=box.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);W=b.width;H=b.height;
+  [cA,cQ].forEach(c=>{c.width=W*dpr;c.height=H*dpr;c.getContext('2d').setTransform(dpr,0,0,dpr,0,0)});
+  R0=Math.min(W/Y.length*.48,H*.36);cy=H*.44;
+  labs.forEach((l,i)=>{l.style.left=(W*(i+.5)/Y.length)+'px';l.style.top=Math.min(H-14,cy+R0+16)+'px'});
+  if(!placed){placed=true;P.forEach(p=>{p.x=W*r();p.y=H*(.1+r()*.9)})}
+ };
+ const home=(p,t)=>{
+  const cx=W*(p.ci+.5)/Y.length,R=R0*(.3+.7*Math.sqrt(N[p.ci]/NM)),a=p.a+t*.00006*(p.ci%2?1:-1);
+  const rr=R*p.u*(1+.08*Math.sin(t*.0007+p.ph));
+  return [cx+Math.cos(a)*rr+Math.sin(t*.0009+p.ph)*3,cy+Math.sin(a)*rr*.86+Math.cos(t*.0008+p.ph*1.3)*3];
+ };
+ box.addEventListener('pointermove',e=>{const b=box.getBoundingClientRect();mouse=[e.clientX-b.left,e.clientY-b.top]});
+ box.addEventListener('pointerleave',()=>{mouse=null;labs.forEach(l=>l.classList.remove('on'))});
+ const ro=new ResizeObserver(size);ro.observe(box);size();
+ const step=now=>{
+  if(!dv.isConnected||!dP.open){ro.disconnect();return}
+  const dt=Math.min(3,(now-last)/16.7),t=reduceM?0:now-t0;last=now;
+  const hov=mouse?Math.floor(mouse[0]/(W/Y.length)):-1;
+  labs.forEach((l,i)=>l.classList.toggle('on',i===hov));
+  xA.clearRect(0,0,W,H);xQ.clearRect(0,0,W,H);xA.fillStyle='#2340e0';xQ.fillStyle='#a9a7a2';
+  for(const p of P){
+   const [hx,hy]=home(p,t);
+   p.vx+=(hx-p.x)*.006*dt;p.vy+=(hy-p.y)*.006*dt;
+   if(mouse){const dx=p.x-mouse[0],dy=p.y-mouse[1],d2=dx*dx+dy*dy;if(d2<5600&&d2>.01){const d=Math.sqrt(d2),f=(1-d/75)*.55*dt;p.vx+=dx/d*f;p.vy+=dy/d*f}}
+   const damp=Math.pow(.93,dt);p.vx*=damp;p.vy*=damp;p.x+=p.vx*dt;p.y+=p.vy*dt;
+   const x=p.k==='a'?xA:xQ;x.globalAlpha=p.al;x.beginPath();x.arc(p.x,p.y,p.s,0,6.283);x.fill();
+  }
+  xA.globalAlpha=xQ.globalAlpha=1;
+  requestAnimationFrame(step);
+ };
+ requestAnimationFrame(step);
+}
+
+/* PERSON VIEW: the big photo of the panel shrinks into the first place of the photo column, then the words fade in */
+let curPn=null,curK=null,keepY=null;
+const openPerson=(k,pn)=>{
+ curPn=pn;curK=k;
+ const o=PEOPLE[k],[n,num]=o.tag.split('.'),f=o.face;
+ const pics=[[o.big[0],0,f],...(o.gallery.length?o.gallery.map(g=>[g[0],g[1]]):o.small.slice(1).map(src=>[src,0]))];
+ const dates=o.dates&&o.dates.length===pics.length?o.dates.map(x=>Date.parse(x+'T00:00:00Z')):photoDates(k,pics.length);
+ const fig=([src,ar,face])=>`<figure>${pic(src,n)}${face?`<span class="circ" style="left:${face[0]}%;top:${face[1]}%;width:${face[2]}%"></span>`:''}</figure>`;
+ const pb=pn&&pn.querySelector('.pn-b'),mir=pb?(pb.getBoundingClientRect().left+pb.offsetWidth/2<pn.getBoundingClientRect().left+pn.offsetWidth/2):k%2===1;
+ document.getElementById('perBody').innerHTML=`<div class="pv flying${mir?' mir':''}">
+  <div class="pv-l"><div class="pv-crumb tw pv-in">index / <b>${esc(n)}</b></div>
+   ${chart(n)}
+   <div class="pv-t pv-in"><span class="tw">${esc(num)}</span><p>${esc(o.long||o.txt)}</p>${o.note?`<span class="tw">${esc(o.yr)}</span><p class="nt">${esc(o.note)}</p>`:''}</div>
+   <p class="pv-n">${esc(n)}</p></div>
+  <div class="pv-c"><div class="pv-tr">${pics.map(fig).join('')}<span class="pv-loop"></span>${pics.map(fig).join('').replace(/<figure>/g,'<figure aria-hidden="true">')}</div></div>
+  <div class="pv-r">${tlHTML(dates)}<span class="pv-pc tw pv-in">00%</span></div></div>`;
+ const pv=dP.querySelector('.pv');pv._dates=dates;
+ keepY=scrollY;document.documentElement.classList.add('plock');show(dP);
+ const first=pv.querySelector('.pv-c figure'),im=first.querySelector('img');
+ const land=()=>{pv.classList.remove('flying');pv.classList.add('ready');roll(pv);const dv=pv.querySelector('.pv-d');if(dv){wireChart(dv,n);setTimeout(()=>dv.classList.add('on'),350)}};
+ const bx=pn&&pn.querySelector('.pn-b'),bi=pn&&pn.querySelector('.pn-bi');
+ if(!bx||reduceM){land();return}
+ const go=()=>{
+  const from=bx.getBoundingClientRect(),inner=bi.getBoundingClientRect(),to=first.getBoundingClientRect();
+  const fl=document.createElement('div');fl.className='fly';
+  fl.innerHTML=`<span>${pic(o.big[0],'')}${f?`<span class="circ" style="left:${f[0]}%;top:${f[1]}%;width:${f[2]}%"></span>`:''}</span>`;
+  dP.appendChild(fl);
+  const sp=fl.firstElementChild,ease='cubic-bezier(.76,0,.2,1)',D=1150;
+  const box=r=>({left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+  fl.animate([box(from),box(to)],{duration:D,easing:ease,fill:'forwards'});
+  sp.animate([{left:(inner.left-from.left)+'px',top:(inner.top-from.top)+'px',width:inner.width+'px',height:inner.height+'px'},{left:'0px',top:'0px',width:to.width+'px',height:to.height+'px'}],{duration:D,easing:ease,fill:'forwards'}).onfinish=()=>{land();fl.remove()};
+ };
+ im.complete&&im.naturalWidth?go():(im.addEventListener('load',go,{once:true}),im.addEventListener('error',land,{once:true}));
+};
+/* the photo column glides up by itself, in a loop; scrolling over it pushes it faster */
+/* TIMELINE beside the photo column: one mark per photo on a line from 2022 to 2026, crowded at the start and thinning out;
+   a blue ball follows the date of the photo passing, and glides back up when the column starts over */
+const TL0=Date.UTC(2022,0,1),TL1=Date.UTC(2027,0,1),MONS=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+const photoDates=(k,N)=>{const r=rnd(k*131+17),s=Date.UTC(2022,1+Math.floor(r()*3),2+Math.floor(r()*20)),e=Date.UTC(2026,4+Math.floor(r()*5),2+Math.floor(r()*25)),d=[];
+ for(let i=0;i<N;i++){const u=N>1?i/(N-1):0;d.push(s+(e-s)*Math.min(1,Math.max(0,Math.pow(u,3.1)+(i&&i<N-1?(r()-.5)*.02:0))))}
+ return d.sort((a,b)=>a-b)};
+const tlPos=t=>((t-TL0)/(TL1-TL0)*100).toFixed(2)+'%';
+const tlHTML=d=>{let h='<div class="tl pv-in" aria-hidden="true"><span class="ln"></span>';
+ for(let y=2022;y<=2026;y++){const t=Date.UTC(y,0,1);h+=`<span class="yt" style="top:${tlPos(t)}"></span><span class="yr tw" style="top:${tlPos(t)}">${y}</span>`}
+ d.forEach((t,i)=>h+=`<span class="tk" data-i="${i}" style="top:${tlPos(t)}"></span>`);
+ return h+'<span class="ball"></span><span class="dl tw"></span></div>'};
+const tlMove=(pv,tr,mk,col,y,L)=>{
+ const tl=pv.querySelector('.tl'),d=pv._dates;if(!tl||!d)return;
+ const figs=[];for(let el=tr.firstElementChild;el&&el!==mk;el=el.nextElementSibling)figs.push(el.offsetTop);
+ const f0=figs[0],N=figs.length,pos=(((y+col.clientHeight*.35)%L)+L)%L;
+ let i=N-1;for(let j=0;j<N;j++){if(figs[j]-f0>pos){i=j-1;break}}if(i<0)i=0;
+ const a=figs[i]-f0,b=i<N-1?figs[i+1]-f0:L,u=Math.max(0,Math.min(1,(pos-a)/(b-a)));
+ /* between the last photo and the first again, the ball travels back up */
+ const t=i<N-1?d[i]+(d[i+1]-d[i])*u:d[N-1]+(d[0]-d[N-1])*(u*u*(3-2*u));
+ const top=(t-TL0)/(TL1-TL0)*tl.clientHeight;
+ tl.querySelector('.ball').style.transform=`translate3d(0,${top.toFixed(1)}px,0)`;
+ const dl=tl.querySelector('.dl');dl.style.transform=`translate3d(0,${top.toFixed(1)}px,0)`;
+ const cur=u<.5||i===N-1?i:i+1,dt=new Date(d[cur]);if(tl._c!==cur){tl._c=cur;dl.innerHTML=`${MONS[dt.getUTCMonth()]}<br>${dt.getUTCFullYear()}`;tl.querySelectorAll('.tk').forEach((x,j)=>x.classList.toggle('on',j===cur))}
+};
+let rollId=0;
+function roll(pv){
+ const id=++rollId,col=pv.querySelector('.pv-c'),tr=pv.querySelector('.pv-tr'),mk=pv.querySelector('.pv-loop'),pc=pv.querySelector('.pv-pc');
+ const BASE=34;let y=0,v=0,last=performance.now(),ty=null;
+ const step=now=>{
+  if(id!==rollId||!dP.open)return;
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  const L=mk.nextElementSibling.offsetTop-tr.firstElementChild.offsetTop;
+  y+=(BASE+v)*dt;v*=Math.pow(.06,dt);
+  if(L>0){y=((y%L)+L)%L}
+  tr.style.transform=`translate3d(0,${(-y).toFixed(1)}px,0)`;
+  if(L>0)pc.textContent=String(Math.round(y/L*100)).padStart(2,'0')+'%';
+  if(L>0)tlMove(pv,tr,mk,col,y,L);
+  requestAnimationFrame(step);
+ };
+ requestAnimationFrame(step);
+ col.addEventListener('wheel',e=>{e.preventDefault();const d=e.deltaMode===1?e.deltaY*32:e.deltaY;v+=d*2.2;v=Math.max(-2600,Math.min(2600,v))},{passive:false});
+ col.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')ty=e.clientY});
+ col.addEventListener('pointermove',e=>{if(ty===null)return;const d=ty-e.clientY;ty=e.clientY;y+=d;v=d*30});
+ const end=()=>{ty=null};col.addEventListener('pointerup',end);col.addEventListener('pointercancel',end);
+}
+/* LEAVING a person: the photo grows back out of the column into its half of the panel, then the page is simply there again */
+let leaving=false;
+function closePerson(){
+ if(leaving||!dP.open)return;
+ const pv=dP.querySelector('.pv'),pn=curPn,o=PEOPLE[curK];
+ const bx=pn&&pn.querySelector('.pn-b'),bi=pn&&pn.querySelector('.pn-bi');
+ if(!pv||!bx||reduceM){dP.close();return}
+ leaving=true;
+ /* start from the copy of the big photo nearest the top of the column, wherever it is */
+ const figs=[...pv.querySelectorAll('.pv-tr figure')].filter((f,i,a)=>f.querySelector('img')?.getAttribute('src')===o.big[0]);
+ const top=innerHeight*.08,src=(figs.sort((a,b)=>Math.abs(a.getBoundingClientRect().top-top)-Math.abs(b.getBoundingClientRect().top-top))[0])||pv.querySelector('.pv-tr figure');
+ const from=src.getBoundingClientRect(),to=bx.getBoundingClientRect(),inner=bi.getBoundingClientRect(),f=o.face;
+ const fl=document.createElement('div');fl.className='fly';
+ fl.innerHTML=`<span>${pic(o.big[0],'')}${f?`<span class="circ" style="left:${f[0]}%;top:${f[1]}%;width:${f[2]}%"></span>`:''}</span>`;
+ dP.appendChild(fl);src.style.visibility='hidden';
+ pv.classList.add('leaving');
+ const sp=fl.firstElementChild,ease='cubic-bezier(.65,0,.15,1)',D=1250;
+ const box=r=>({left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+ fl.animate([box(from),box(to)],{duration:D,easing:ease,fill:'forwards'});
+ sp.animate([{left:'0px',top:'0px',width:from.width+'px',height:from.height+'px'},{left:(inner.left-to.left)+'px',top:(inner.top-to.top)+'px',width:inner.width+'px',height:inner.height+'px'}],{duration:D,easing:ease,fill:'forwards'}).onfinish=()=>{
+  dP.close();fl.remove();leaving=false;
+  /* the white half comes back quietly: thumbnail, then the name re-scrambles, then the number */
+  const w=pn.querySelector('.pn-w');
+  if(w)[...w.children].forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:900,delay:120+i*140,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}));
+  const nm=pn.querySelector('.pn-n');if(nm&&window.scrambleName)setTimeout(()=>scrambleName(nm),200);
+ };
+}
+/* "close" ring on the white side of a person; a click there closes it */
+{
+ const cl=document.createElement('div');cl.className='cls tw';cl.innerHTML='<span>close</span>';
+ const dPer=document.getElementById('dPer');dPer.appendChild(cl);
+ let cx=0,cy=0,tx=0,ty=0,crf=0;
+ const cf=()=>{cx+=(tx-cx)*.09;cy+=(ty-cy)*.09;cl.style.transform=`translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`;crf=(Math.abs(tx-cx)+Math.abs(ty-cy)>.3)?requestAnimationFrame(cf):0};
+ dPer.addEventListener('pointermove',e=>{const on=e.pointerType==='mouse'&&!!e.target.closest('.pv');tx=e.clientX;ty=e.clientY;if(on&&!cl.classList.contains('on')){cx=tx;cy=ty}cl.classList.toggle('on',on);if(on&&!crf)crf=requestAnimationFrame(cf)});
+ /* a click anywhere in a person goes back to the others (but not the end of a drag on the photos) */
+ let pd=null;dPer.addEventListener('pointerdown',e=>{pd=[e.clientX,e.clientY]});
+ dPer.addEventListener('click',e=>{if(!e.target.closest('.pv'))return;if(pd&&Math.hypot(e.clientX-pd[0],e.clientY-pd[1])>8)return;closePerson()});
+ /* the wheel only moves the photo column; anywhere else it does nothing, so the page behind never moves */
+ dPer.addEventListener('wheel',e=>{if(!e.target.closest('.pv-c')&&matchMedia('(min-width:701px)').matches)e.preventDefault()},{passive:false});
+ dPer.addEventListener('cancel',e=>{e.preventDefault();closePerson()});
+ dPer.addEventListener('close',()=>cl.classList.remove('on'));
+}
+
+/* FRAMES that open on click */
+const dR=document.getElementById('dRec'),dP=document.getElementById('dPer');
+dP.addEventListener('close',()=>{document.documentElement.classList.remove('plock');if(keepY!=null){scrollTo({top:keepY,behavior:'instant'});keepY=null}});
+/* opening a fragment: the long scroll of all fragments opens at that one; its photo grows from where it floats into its place, while the page turns white around it */
+const openFrag=(f,i)=>{
+ dustOn=false;arrive=i;buildFrags();
+ const src=f.querySelector('.im'),from=src&&src.getBoundingClientRect();
+ const art=document.querySelectorAll('#recBody .fr')[i],o=FR[i];
+ if(reduceM||!from||!from.width){show(dR);dR.scrollTop=Math.max(0,art.offsetTop-40);return}
+ dR.classList.add('opening');show(dR);dR.scrollTop=Math.max(0,art.offsetTop-40);
+ const dz=art.querySelector('.dz'),to=dz.getBoundingClientRect(),D=1050,ease='cubic-bezier(.7,0,.2,1)';
+ const fl=document.createElement('div');fl.className='flyf';fl.innerHTML=pic(o.img,'');dR.appendChild(fl);
+ const box=r=>({left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+ fl.animate([{...box(from),filter:'blur(6px) grayscale(1)',opacity:.9},{...box(to),filter:'blur(0) grayscale(0)',opacity:1}],{duration:D,easing:ease,fill:'forwards'});
+ const bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()||'#faf9f6';
+ const veil=document.createElement('div');veil.style.cssText=`position:fixed;inset:0;background:${bg};z-index:0;pointer-events:none`;dR.prepend(veil);
+ veil.animate([{opacity:0},{opacity:1}],{duration:D*.8,easing:'ease-in-out',fill:'forwards'});
+ setTimeout(()=>{dR.classList.remove('opening');veil.remove();requestAnimationFrame(()=>fl.remove());
+  /* the photo you opened is seen once, then falls apart into dust like the rest */
+  setTimeout(()=>{if(arrive!==i)return;arrive=-1;const e=ENG[i];if(e)e.apply()},1100)},D);
+};
+/* DISSOLVE, for the long scroll of fragments: a click turns every photo to dust at once (and back);
+   the ones on screen melt from the click through a soft noise field, their edge turning blue and shedding a fine dust
+   that keeps floating around where the photo was; the ones further down are already dust when you reach them */
+let dustOn=false,ENG=[],arrive=-1;
+const BLUE3=[0x23,0x40,0xe0],EDGE=.09;
+const vnoise=(CW,CH)=>{
+ const n=new Float32Array(CW*CH);
+ for(const [cell,amp] of [[CW/3.2,.5],[CW/7,.27],[CW/16,.15],[CW/40,.08]]){
+  const gw=Math.ceil(CW/cell)+2,g=new Float32Array(gw*(Math.ceil(CH/cell)+2)).map(()=>Math.random());
+  for(let y=0;y<CH;y++){const fy=y/cell,iy=fy|0,ty=fy-iy,sy=ty*ty*(3-2*ty);
+   for(let x=0;x<CW;x++){const fx2=x/cell,ix=fx2|0,tx=fx2-ix,sx=tx*tx*(3-2*tx),i=iy*gw+ix;
+    const a=g[i]+(g[i+1]-g[i])*sx,b=g[i+gw]+(g[i+gw+1]-g[i+gw])*sx;n[y*CW+x]+=(a+(b-a)*sy)*amp}}
+ }
+ return n;
+};
+function makeEngine(box,src,idx){
+ /* hold on to a memory: under the cursor (or a finger) the photo slowly grows, trembles a little as if held by an
+    unsteady hand, and its colour comes back; let go and it shrinks back into black and white */
+ const cv=box.querySelector('canvas'),c=cv.getContext('2d');
+ const cc=document.createElement('canvas');cc.setAttribute('aria-hidden','true');cc.style.opacity='0';box.appendChild(cc);const x2=cc.getContext('2d');
+ const im=new Image(),ic=new Image();
+ let loaded=0,near=false,built=false,m=0,raf=0,last=0,t0=Math.random()*1e4;
+ const UP=2600,DOWN=1300,cap=box.parentNode.querySelector('.hint2'),mem=box.parentNode.querySelector('.mem');
+ const eng={box,mouse:null,held:false};
+ const build=()=>{
+  if(built||loaded<2||!near)return;
+  const W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;
+  const d=Math.min(devicePixelRatio||1,2);
+  for(const k of [cv,cc]){k.width=Math.round(W*d);k.height=Math.round(H*d)}
+  const nw=im.naturalWidth,nh=im.naturalHeight,s=Math.max(W/nw,H/nh),iw=nw*s,ih=nh*s,g=[(W-iw)/2*d,(H-ih)*.35*d,iw*d,ih*d];
+  c.drawImage(im,...g);x2.drawImage(ic,...g);built=true;
+ };
+ const release=()=>{if(!built)return;built=false;for(const k of [cv,cc]){k.width=k.height=0}};
+ const nz=(t,a,b)=>Math.sin(t*a)*.6+Math.sin(t*b+1.7)*.4;
+ const step=now=>{
+  raf=0;const ms=Math.min(50,now-last);last=now;
+  if(eng.held)m=Math.min(1,m+ms/UP);else m=Math.max(0,m-ms/DOWN);
+  const e=m*m*(3-2*m),t=(now+t0)/1000,amp=e*(1.6+.8*Math.sin(t*.7));
+  /* the tremble: small, uneven, never quite still */
+  const dx=nz(t,9.1,13.7)*amp,dy=nz(t,8.3,12.9)*amp,rot=nz(t,6.7,10.3)*e*.35;
+  box.style.transform=m>0?`translate3d(${dx.toFixed(2)}px,${dy.toFixed(2)}px,0) rotate(${rot.toFixed(3)}deg) scale(${(1+.09*e).toFixed(4)})`:'';
+  box.style.zIndex=m>0?'2':'';
+  cc.style.opacity=e.toFixed(3);
+  /* number and date step down with the growing photo, so they stay in sight; the memory's line surfaces once the colour is almost back */
+  const H=box.offsetHeight,dn=(H*.045*e+(m>0?6*e:0)).toFixed(1),q=Math.max(0,Math.min(1,(e-.62)/.38));
+  if(cap)cap.style.transform=m>0?`translate3d(0,${dn}px,0)`:'';
+  if(mem){mem.style.transform=`translate3d(0,${(+dn+(1-q)*8).toFixed(1)}px,0)`;mem.style.opacity=q.toFixed(3);mem.style.filter=q<.99?`blur(${((1-q)*6).toFixed(1)}px)`:'none'}
+  if(eng.held||m>0)raf=requestAnimationFrame(step);
+ };
+ const hold=v=>{eng.held=v;if(!raf){last=performance.now();raf=requestAnimationFrame(step)}};
+ box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hold(true)});
+ box.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hold(false)});
+ box.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')hold(true)});
+ for(const t of ['pointerup','pointercancel'])box.addEventListener(t,e=>{if(e.pointerType!=='mouse')hold(false)});
+ eng.apply=()=>{};
+ eng.near=v=>{near=v;if(v){if(!im.src){im.src=src;ic.src=src.replace('assets/img/','assets/img/c/')}else build()}else release()};
+ eng.vis=()=>{};
+ im.onload=ic.onload=()=>{loaded++;build()};
+ return eng;
+}
+let ioNear=null,ioVis=null;
+const buildFrags=()=>{
+ const rb=document.getElementById('recBody');
+ rb.innerHTML=FR.map((o,i)=>`<article class="fr" data-i="${i}"><div class="ph dz" role="img" aria-label="${esc(o.t)}"><canvas></canvas></div><div class="tw hint2"><span>${o.n}</span><time datetime="${o.date}">${fmtDate(o.date)}</time></div><p class="mem" aria-hidden="true">${esc(o.x)}</p></article>`).join('');
+ ENG=[...rb.querySelectorAll('.fr')].map((a,i)=>{const e=makeEngine(a.querySelector('.dz'),FR[i].img,i);a._e=e;return e});
+ if(ioNear){ioNear.disconnect();ioVis.disconnect()}
+ ioNear=new IntersectionObserver(es=>es.forEach(x=>x.target._e.near(x.isIntersecting)),{root:dR,rootMargin:'120% 0px'});
+ ioVis=new IntersectionObserver(es=>es.forEach(x=>x.target._e.vis(x.isIntersecting)),{root:dR,rootMargin:'15% 0px'});
+ rb.querySelectorAll('.fr').forEach(a=>{ioNear.observe(a);ioVis.observe(a)});
+};
+dR.addEventListener('pointermove',e=>{for(const g of ENG){const b=g.box.getBoundingClientRect();g.mouse=[e.clientX-b.left,e.clientY-b.top]}});
+dR.addEventListener('pointerleave',()=>{for(const g of ENG)g.mouse=null});
+
+
+const show=d=>{try{d.showModal()}catch(e){d.setAttribute('open','')}d.scrollTop=0};
+const dAb=document.getElementById('dAb');let abY=null;
+/* behind the open photos: blue dust like a message let go, gathered in drifting patches and streams (thick in places,
+   almost nothing in others) that keep moving down the long page; the cursor stirs it */
+{
+ const cv=document.getElementById('rdust'),c=cv.getContext('2d');let P=[],W=0,Hh=0,SH=0,mouse=null,raf=0,last=0,t0=performance.now()-12000,built=0;
+ const move=(q,dt,t,st)=>{
+  if(!reduceM){q.vx+=(Math.sin(q.y*.004+t*.00026+q.ph*.2)*.05+.003)*dt;q.vy+=(Math.cos(q.x*.0042+t*.00022+q.ph*.2)*.042)*dt}
+  if(mouse){const dx=q.x-mouse[0],dy=q.y-mouse[1]-st,d2=dx*dx+dy*dy;if(d2<4900&&d2>1){const d=Math.sqrt(d2),f=(1-d/70)*.45*dt;q.vx+=dx/d*f;q.vy+=dy/d*f}}
+  const dm=Math.pow(.96,dt);q.vx*=dm;q.vy*=dm;q.x+=q.vx*dt;q.y+=q.vy*dt;
+  if(q.x<-4)q.x+=W+8;else if(q.x>W+4)q.x-=W+8;if(q.y<-4)q.y+=SH+8;else if(q.y>SH+4)q.y-=SH+8};
+ const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;Hh=innerHeight;SH=Math.max(Hh,dR.scrollHeight);cv.width=W*d;cv.height=Hh*d;c.setTransform(d,0,0,d,0,0);
+  if(built===SH)return;built=SH;P=[];
+  /* patches: a few clouds of different sizes scattered down the page, each a little like one message turned to dust */
+  const K=Math.max(6,Math.round(SH/650));
+  for(let k=0;k<K;k++){const cx=W*(.08+.84*Math.random()),cy=SH*(k+Math.random())/K,n=Math.round((350+Math.random()*1500)*Math.min(1.4,W/1200)),rx=60+Math.random()*W*.22,ry=40+Math.random()*180,an=Math.random()*3.14;
+   for(let j=0;j<n;j++){const a=Math.random()*6.283,u=Math.pow(Math.random(),.6),ox=Math.cos(a)*rx*u,oy=Math.sin(a)*ry*u;
+    P.push({x:cx+ox*Math.cos(an)-oy*Math.sin(an),y:cy+ox*Math.sin(an)+oy*Math.cos(an),vx:0,vy:0,r:.45+Math.pow(Math.random(),1.6)*1.25,a:.35+Math.random()*.45,ph:Math.random()*6.283})}}
+  /* a sprinkle of loose grains in between, so the quiet parts are not empty */
+  for(let j=0,n=Math.round(W*SH/9000);j<n;j++)P.push({x:Math.random()*W,y:Math.random()*SH,vx:0,vy:0,r:.45+Math.random()*.6,a:.25+Math.random()*.3,ph:Math.random()*6.283});
+  /* let them drift unseen for a while, so the patches have already turned into soft streams */
+  if(!reduceM)for(let k=0;k<160;k++){const t=k*50;for(const q of P)move(q,3,t,0)}};
+ const step=now=>{
+  raf=0;if(!dR.open){c.clearRect(0,0,W,Hh);return}
+  const dt=Math.min(3,(now-last)/16.7),t=now-t0,st=dR.scrollTop;last=now;c.clearRect(0,0,W,Hh);c.fillStyle='#2340e0';
+  for(const q of P){move(q,dt,t,st);const y=q.y-st;if(y<-4||y>Hh+4)continue;c.globalAlpha=q.a;c.beginPath();c.arc(q.x,y,q.r,0,6.283);c.fill()}
+  c.globalAlpha=1;raf=requestAnimationFrame(step);
+ };
+ dR.addEventListener('pointermove',e=>{mouse=[e.clientX,e.clientY]});
+ dR.addEventListener('pointerleave',()=>{mouse=null});
+ addEventListener('resize',()=>{if(dR.open)size()});
+ new MutationObserver(()=>{if(dR.open&&!raf){built=0;requestAnimationFrame(()=>{size();last=performance.now();raf=requestAnimationFrame(step)})}}).observe(dR,{attributes:true,attributeFilter:['open']});
+}
+/* behind the About page, dust like the one behind the photos: drifting patches and streams, thick in places and
+   almost nothing in others; the cursor stirs them */
+{
+ const cv=document.getElementById('abdust'),c=cv.getContext('2d');let P=[],W=0,Hh=0,SH=0,mouse=null,raf=0,last=0,t0=performance.now(),built=0;
+ const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;Hh=innerHeight;SH=Math.max(Hh,dAb.scrollHeight);cv.width=W*d;cv.height=Hh*d;c.setTransform(d,0,0,d,0,0);
+  if(built===SH)return;built=SH;P=[];
+  /* patches, like the dust behind the photos: clouds of different sizes down the page, thick in places, almost nothing in others */
+  const K=Math.max(5,Math.round(SH/600));
+  for(let k=0;k<K;k++){const cx=W*(.06+.88*Math.random()),cy=SH*(k+Math.random())/K,n=Math.round((400+Math.random()*1700)*Math.min(1.4,W/1200)),rx=60+Math.random()*W*.24,ry=40+Math.random()*190,an=Math.random()*3.14;
+   for(let j=0;j<n;j++){const a=Math.random()*6.283,u=Math.pow(Math.random(),.6),ox=Math.cos(a)*rx*u,oy=Math.sin(a)*ry*u;
+    P.push({x:cx+ox*Math.cos(an)-oy*Math.sin(an),y:cy+ox*Math.sin(an)+oy*Math.cos(an),vx:0,vy:0,r:.45+Math.pow(Math.random(),1.6)*1.25,a:.35+Math.random()*.45,ph:Math.random()*6.283})}}
+  /* a sprinkle of loose grains in between */
+  for(let j=0,n=Math.round(W*SH/9000);j<n;j++)P.push({x:Math.random()*W,y:Math.random()*SH,vx:0,vy:0,r:.45+Math.random()*.6,a:.25+Math.random()*.3,ph:Math.random()*6.283});
+  /* let them drift unseen for a while, so the patches have already turned into soft streams */
+  if(!reduceM)for(let k=0;k<160;k++){const t=k*50;for(const q of P)move(q,3,t,0)}};
+ const move=(q,dt,t,st)=>{
+   if(!reduceM){q.vx+=(Math.sin(q.y*.005+t*.0003+q.ph*.25)*.05+.004)*dt;q.vy+=(Math.cos(q.x*.0045+t*.00025+q.ph*.25)*.04)*dt}
+   if(mouse){const dx=q.x-mouse[0],dy=q.y-mouse[1]-st,d2=dx*dx+dy*dy;if(d2<4900&&d2>1){const d=Math.sqrt(d2),f=(1-d/70)*.45*dt;q.vx+=dx/d*f;q.vy+=dy/d*f}}
+   const dm=Math.pow(.96,dt);q.vx*=dm;q.vy*=dm;q.x+=q.vx*dt;q.y+=q.vy*dt;
+   if(q.x<-4)q.x+=W+8;else if(q.x>W+4)q.x-=W+8;if(q.y<-4)q.y+=SH+8;else if(q.y>SH+4)q.y-=SH+8};
+ const step=now=>{
+  raf=0;if(!dAb.open){c.clearRect(0,0,W,Hh);return}
+  const dt=Math.min(3,(now-last)/16.7),t=now-t0+11000,st=dAb.scrollTop;last=now;c.clearRect(0,0,W,Hh);c.fillStyle='#2340e0';
+  for(const q of P){
+   move(q,dt,t,st);
+   const y=q.y-st;if(y<-4||y>Hh+4)continue;
+   c.globalAlpha=q.a;c.beginPath();c.arc(q.x,y,q.r,0,6.283);c.fill();
+  }
+  c.globalAlpha=1;raf=requestAnimationFrame(step);
+ };
+ dAb.addEventListener('pointermove',e=>{mouse=[e.clientX,e.clientY]});
+ dAb.addEventListener('pointerleave',()=>{mouse=null});
+ addEventListener('resize',()=>{if(dAb.open)size()});
+ new MutationObserver(()=>{if(dAb.open&&!raf){size();last=performance.now();raf=requestAnimationFrame(step)}}).observe(dAb,{attributes:true,attributeFilter:['open']});
+}
+dAb.addEventListener('close',()=>{document.documentElement.classList.remove('plock');if(abY!=null){scrollTo({top:abY,behavior:'instant'});abY=null}});
+document.addEventListener('click',e=>{
+ if(e.target.closest('#aboutL')){e.preventDefault();abY=scrollY;document.documentElement.classList.add('plock');show(dAb);return}
+ const x=e.target.closest('[data-close]'),f=e.target.closest('[data-f]'),p=e.target.closest('[data-p]');
+ if(x){const d=x.closest('dialog');d===dP?closePerson():d.close();return}
+ if(f){openFrag(f,+f.dataset.f);return}
+ if(p){
+  openPerson(+p.dataset.p,p.closest('.pn'));
+ }
+});
+}
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="5"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -8"/></filter></svg>
+</body>
+</html>
