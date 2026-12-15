@@ -155,5 +155,5 @@ Criterio: mensajes en inglés, que no se paren al pasar el cursor y que el de de
 Aprendido: Con esto la sección se queda.
 
 ## 15/12 · Versión final a GitHub
-Criterio: la web final en GitHub Pages y todos los documentos (LOG, CONTEXT, INSTRUCTIONS, README y fichas del loop) al día con las plantillas. 1 vuelta. ✅
+Criterio: la web final en GitHub Pages y todos los documentos (LOG, CONTEXT, INSTRUCTIONS y fichas del loop) al día con las plantillas. 1 vuelta. ✅
 Aprendido: Ir guardando cada versión antes de cada prueba me dejó probar ideas arriesgadas sin miedo a perder lo que funcionaba.
